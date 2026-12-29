@@ -24,7 +24,9 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -36,36 +38,28 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -169,45 +163,12 @@ fun QuibloSplashScreen(
         complete()
     }
 
-    val geometry = remember { MarkGeometry() }
-    val cover = remember { coverAround(geometry.counter) }
-    val unitPx = with(LocalDensity.current) { logoSize.toPx() } / MarkGeometry.GRID
-    var origin by remember { mutableStateOf(Offset.Zero) }
-    var markCentre by remember { mutableStateOf(Offset.Unspecified) }
-
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInRoot() },
-    ) {
-        // The room, with the screen cut out of it, and the light in the screen. Ink everywhere
-        // until the mark has a place, so the first frame is never the app showing through.
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val frame = SplashFrame.at(clock.value, diveAt)
-            if (!markCentre.isSpecified) {
-                drawRect(QuibloColours.Ink)
-                return@Canvas
-            }
-            onTheMark(markCentre, unitPx * frame.scale) {
-                drawPath(cover, QuibloColours.Ink)
-                drawPath(geometry.counter, QuibloColours.Ink, alpha = frame.counterInk)
-                with(geometry) { drawLight(frame.light) }
-            }
-        }
-
-        // The mark, in its own layer: the cut beside the tail clears what is beneath it.
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen },
-        ) {
-            if (!markCentre.isSpecified) return@Canvas
-            val frame = SplashFrame.at(clock.value, diveAt)
-            onTheMark(markCentre, unitPx * frame.scale) {
-                with(geometry) { drawStrokes(QuibloColours.Paper, ring = frame.ring, tail = frame.tail) }
-            }
-        }
-
+    Box(modifier = modifier.fillMaxSize()) {
+        Box(
+            Modifier.fillMaxSize()
+                .graphicsLayer { alpha = SplashFrame.at(clock.value, diveAt).counterInk }
+                .background(Color(0xFF10151F)),
+        )
         val insets = if (insetForSystemBars) Modifier.statusBarsPadding().navigationBarsPadding() else Modifier
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -215,11 +176,15 @@ fun QuibloSplashScreen(
                 .align(Alignment.Center)
                 .then(insets),
         ) {
-            // Where the mark goes. The canvases above draw it here, so the lockup centres as one.
-            Spacer(
-                modifier = Modifier
-                    .size(logoSize)
-                    .onGloballyPositioned { markCentre = it.boundsInRoot().center - origin },
+            Image(
+                painter = painterResource(R.drawable.m7a_intro),
+                contentDescription = null,
+                modifier = Modifier.size(logoSize).graphicsLayer {
+                    val frame = SplashFrame.at(clock.value, diveAt)
+                    alpha = frame.ring * frame.chrome
+                    scaleX = frame.scale.coerceAtMost(1.2f)
+                    scaleY = scaleX
+                },
             )
             Spacer(modifier = Modifier.height(logoTitleSpacing))
             QuibloWordmark(
@@ -405,22 +370,6 @@ private fun rememberSplashClock(): State<Float> {
     return seconds
 }
 
-/** Draws [block] in the mark's 100-unit grid, its centre on [centre], [scale] pixels to a unit. */
-private inline fun DrawScope.onTheMark(centre: Offset, scale: Float, crossinline block: DrawScope.() -> Unit) {
-    withTransform({
-        translate(centre.x, centre.y)
-        scale(scale, scale, pivot = Offset.Zero)
-        translate(-MarkGeometry.CENTRE, -MarkGeometry.CENTRE)
-    }) { block() }
-}
-
-/** The room as a shape: everything but the screen, so the dive can see through it. */
-private fun coverAround(counter: Path): Path = Path().apply {
-    fillType = PathFillType.EvenOdd
-    addRect(Rect(-COVER_REACH, -COVER_REACH, MarkGeometry.GRID + COVER_REACH, MarkGeometry.GRID + COVER_REACH))
-    addPath(counter)
-}
-
 /**
  * The name, wiped in from the left with a soft edge and a small rise, then faded as the dive
  * begins. A layer, so the wipe can mask it, and read from the clock in draw only.
@@ -508,8 +457,6 @@ private const val LAND_FROM_SCALE = 1.14f
 private const val LAND_MILLIS = 1100
 private val LAND_EASING = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 
-/** Far enough out, in mark units, that the room covers any screen before the dive. */
-private const val COVER_REACH = 2000f
 
 private const val WORD_RISE = 0.28f
 private const val WIPE_SOFTNESS = 0.35f

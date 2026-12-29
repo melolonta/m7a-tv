@@ -28,3 +28,4 @@ source/xtream/src/test/resources/fixtures/** -text
 *.aab      binary
 *.keystore binary
 *.jks      binary
+*.vectorcraft binary

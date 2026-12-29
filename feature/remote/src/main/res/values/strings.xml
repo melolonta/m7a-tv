@@ -5,9 +5,9 @@
   Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 -->
 <resources>
-    <string name="remote_intro">This phone can be the remote and the keyboard of a television, a box or a computer that takes a Bluetooth keyboard. Nothing is installed on the other side, and it works outside Quiblo too.</string>
-    <string name="remote_permission">Android calls this “nearby devices”. Quiblo uses it for this screen only, looks for nothing and keeps no record of what you press.</string>
-    <string name="remote_permission_refused">Android did not give the permission. If it no longer asks, you can allow it in the system’s settings for Quiblo.</string>
+    <string name="remote_intro">This phone can be the remote and the keyboard of a television, a box or a computer that takes a Bluetooth keyboard. Nothing is installed on the other side, and it works outside M7A TV too.</string>
+    <string name="remote_permission">Android calls this “nearby devices”. M7A TV uses it for this screen only, looks for nothing and keeps no record of what you press.</string>
+    <string name="remote_permission_refused">Android did not give the permission. If it no longer asks, you can allow it in the system’s settings for M7A TV.</string>
     <string name="remote_allow">Allow Bluetooth</string>
     <string name="remote_open_settings">Open settings</string>
     <string name="remote_off">Bluetooth is off.</string>

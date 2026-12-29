@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="browse_search">Buscar</string>
+  <string name="browse_search_clear">Borrar búsqueda</string>
+  <string name="browse_category_all">Todo</string>
+  <string name="browse_category_ungrouped">Sin grupo</string>
+  <string name="browse_favorite_add">Agregar a favoritos</string>
+  <string name="browse_favorite_remove">Quitar de favoritos</string>
+  <string name="browse_history_remove">Quitar del historial de reproducción</string>
+  <string name="browse_no_results">Sin resultados para tu búsqueda.</string>
+  <string name="browse_no_favorites">Toca el corazón para guardar aquí tus favoritos.</string>
+  <string name="browse_no_source">Agrega una lista en Fuentes para ver contenido.</string>
+  <string name="browse_empty_kind">No hay contenido de este tipo en tu fuente.</string>
+  <string name="browse_now">Ahora</string>
+  <string name="browse_next">Siguiente</string>
+  <string name="browse_no_guide">Sin información de guía para este canal.</string>
+  <string name="browse_guide_time">%1$s – %2$s</string>
+  <string name="browse_guide_full">Guía completa</string>
+  <string name="browse_close">Cerrar</string>
+  <string name="browse_close_search">Cerrar búsqueda</string>
+  <string name="browse_category_label">Categoría: %1$s</string>
+  <string name="browse_toggle_view">Alternar entre cuadrícula y lista</string>
+  <string name="browse_favorite">Favorito</string>
+  <string name="browse_select_category">Elegir categoría</string>
+  <string name="browse_clear_filter">Quitar filtro</string>
+  <string name="browse_filter_categories">Filtrar categorías…</string>
+  <!-- Over the chips that swap between a provider's copies of one title. -->
+  <string name="detail_versions">También disponible como</string>
+  <string name="browse_continue_watching">Seguir viendo</string>
+  <string name="browse_continue_episode">T%1$d E%2$d</string>
+  <string name="detail_back">Atrás</string>
+  <string name="title_facts_rating">★ %1$.1f</string>
+  <!-- Lengths. Written the way a listings page writes them rather than as a clock, because
+         "1h 52m" is read at a glance and "01:52:00" is read twice. -->
+  <string name="runtime_hours_minutes">%1$dh %2$dmin</string>
+  <string name="runtime_hours">%1$dh</string>
+  <string name="runtime_minutes">%1$dmin</string>
+  <string name="title_facts_director">Dirección: %1$s</string>
+  <string name="title_facts_creator">Creación: %1$s</string>
+  <string name="title_facts_cast">Reparto: %1$s</string>
+  <!--
+      The app's vocabulary for what a thing is, shared by the phone and the television so a
+      word cannot be corrected in one and left wrong in the other. See KindLabels.kt.
+    -->
+  <string name="media_kind_live">En vivo</string>
+  <string name="media_kind_movies">Películas</string>
+  <string name="media_kind_series">Series</string>
+  <!--
+      The phone's Home: the television's For You tab, at a thumb's reach. The words are the
+      television's own, so a household with both reads the same shelf names on each.
+    -->
+  <string name="home_row_popular_movies">Películas populares</string>
+  <string name="home_row_popular_series">Series populares</string>
+  <string name="home_row_recently_added">Recién agregados</string>
+  <!-- For a playlist that dates nothing, so its newest entries are only the end of its list. -->
+  <string name="home_row_latest_in_playlist">Novedades de tu lista</string>
+  <string name="home_row_you_may_like">Te puede gustar</string>
+  <string name="home_because_you_watched">Porque viste %1$s</string>
+  <!-- On the artwork of a ranked title this provider does not carry. -->
+  <string name="home_unavailable">No disponible</string>
+  <!-- Under that title, once somebody has tapped it. -->
+  <string name="home_not_available_yet">Aún no disponible</string>
+  <!-- On a Recently Added poster, which mixes films and series. One of each, singular. -->
+  <string name="home_kind_movie">Película</string>
+  <string name="home_kind_series">Series</string>
+  <string name="home_recently_added_none">Sin novedades en los últimos 30 días.</string>
+  <string name="home_no_films_or_series">Esta lista no incluye películas ni series.</string>
+  <string name="home_hero_play">Reproducir</string>
+  <string name="home_hero_shuffle">Ver otros destacados</string>
+  <!-- What TalkBack says for the featured slider: "Featured, 2 of 5". -->
+  <string name="home_hero_position">Destacado %1$d de %2$d</string>
+</resources>

@@ -74,4 +74,4 @@ internal fun LaunchUpdatePrompt() {
  * changed and offers both builds by name, which is a better place to be handed an installer than a
  * download that has already started.
  */
-private const val RELEASES_PAGE = "https://github.com/quiblo-iptv/quiblo-app/releases/latest"
+private const val RELEASES_PAGE = "https://github.com/melolonta/m7a-tv/releases/latest"

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_live_title">TV en vivo</string>
+  <string name="feature_live_empty">Esta fuente no tiene canales en vivo.</string>
+</resources>

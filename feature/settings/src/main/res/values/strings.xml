@@ -10,7 +10,7 @@
 
     <!-- This phone as a television's Bluetooth remote: FEAT-046 -->
     <string name="settings_remote_title">Phone as a remote</string>
-    <string name="settings_remote_summary">Use this phone as the remote and the keyboard of a television, over Bluetooth. Samsung, Android TV or any other that takes a Bluetooth keyboard. Not every LG listens to one: for LG there is Quiblo Remote.</string>
+    <string name="settings_remote_summary">Use this phone as the remote and the keyboard of a television, over Bluetooth. Samsung, Android TV or any other that takes a Bluetooth keyboard. Not every LG listens to one: for LG there is M7A Remote.</string>
     <string name="settings_remote_open">Open the remote</string>
 
     <!-- Backup: AC-DATA-01 to 04 -->
@@ -21,8 +21,8 @@
     <string name="settings_backup_default_filename">quiblo-backup.json</string>
     <string name="settings_backup_working">Working…</string>
     <string name="settings_backup_exported">Backup saved.</string>
-    <string name="settings_backup_failed">That file could not be read as a Quiblo backup.</string>
-    <string name="settings_backup_rejected">That backup was written by a newer version of Quiblo (format %1$d, this build reads %2$d). Update the app and try again.</string>
+    <string name="settings_backup_failed">That file could not be read as a M7A TV backup.</string>
+    <string name="settings_backup_rejected">That backup was written by a newer version of M7A TV (format %1$d, this build reads %2$d). Update the app and try again.</string>
     <string name="settings_backup_dismiss">OK</string>
 
     <plurals name="settings_backup_sources_restored">
@@ -38,7 +38,7 @@
 
     <!-- Licences: AC-LEGAL-03 -->
     <string name="settings_licenses_title">Open source licenses</string>
-    <string name="settings_licenses_summary">Quiblo is free software under the GNU General Public License v3.0 or later. It ships the following third-party components.</string>
+    <string name="settings_licenses_summary">M7A TV is based on Quiblo by The Quiblo Authors. It is free software under the GNU General Public License v3.0 or later. It ships the following third-party components.</string>
     <string name="settings_licenses_show">Show licenses</string>
     <string name="settings_licenses_hide">Hide licenses</string>
     <string name="settings_playback_title">Playback</string>
@@ -61,7 +61,7 @@
     <string name="settings_bitrate_2">2 Mbps</string>
 
     <string name="settings_metadata_title">Film information</string>
-    <string name="settings_metadata_summary">Optionally show a description, genres, rating, certificate, director and cast on movie screens, using your own account with The Movie Database. Off by default — Quiblo ships no key of its own and contacts nothing until you add one.</string>
+    <string name="settings_metadata_summary">Optionally show a description, genres, rating, certificate, director and cast on movie screens, using your own account with The Movie Database. Off by default — M7A TV ships no key of its own and contacts nothing until you add one.</string>
     <string name="settings_metadata_key">TMDB API key or read access token</string>
     <string name="settings_metadata_save">Save and check</string>
     <string name="settings_metadata_clear">Turn off</string>
@@ -104,9 +104,9 @@
     <string name="settings_tab_favourites">Favourites</string>
 
     <string name="settings_updates_title">Check for updates on launch</string>
-    <string name="settings_updates_summary">Quiblo is installed from an APK, so nothing tells you when a newer one exists. On, the app asks its own releases page once each time it opens and offers the update if there is one. Off makes no request at all.</string>
+    <string name="settings_updates_summary">M7A TV is installed from an APK, so nothing tells you when a newer one exists. On, the app asks its own releases page once each time it opens and offers the update if there is one. Off makes no request at all.</string>
     <string name="settings_update_available_title">New version available</string>
-    <string name="settings_update_available_body">Quiblo %1$s has been released. You are on %2$s.</string>
+    <string name="settings_update_available_body">M7A TV %1$s has been released. You are on %2$s.</string>
     <string name="settings_update_now">Update now</string>
     <string name="settings_update_later">Later</string>
     <string name="settings_categories_title">Categories</string>
@@ -180,6 +180,6 @@
     <!-- FEAT-035: the last playback failures, and what was found. Memory only. -->
     <string name="settings_playback_log_title">Playback log</string>
     <string name="settings_playback_log_summary">The last 20 times a stream failed on this device, and whose side the problem was on. Kept in memory only: it is gone when the app closes, and nothing is sent anywhere.</string>
-    <string name="settings_playback_log_empty">Nothing has failed since Quiblo was opened.</string>
+    <string name="settings_playback_log_empty">Nothing has failed since M7A TV was opened.</string>
     <string name="settings_playback_log_copy">Copy all details</string>
 </resources>

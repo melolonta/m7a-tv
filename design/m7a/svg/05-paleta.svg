@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="600" viewBox="0 0 1200 600">
+  <title>05-paleta</title>
+  <g id="Layer_1" data-name="Layer 1">
+  </g>
+  <g id="_02-logo-horizontal" data-name="02-logo-horizontal">
+  </g>
+  <g id="_03-logo-blanco" data-name="03-logo-blanco">
+  </g>
+  <g id="_04-logo-negro" data-name="04-logo-negro">
+  </g>
+  <g id="_05-paleta" data-name="05-paleta">
+    <rect id="Fondo" x="0" y="0" width="400" height="600" fill="#10151f"/>
+    <text transform="matrix(1 0 0 1 32 65)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="28" fill="#f4f5fa"><tspan x="0" y="0">Fondo</tspan></text>
+    <text transform="matrix(1 0 0 1 32 550)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="54" fill="#f4f5fa"><tspan x="0" y="0">#10151F</tspan></text>
+    <rect id="Acento" x="400" y="0" width="400" height="600" fill="#22b573"/>
+    <text transform="matrix(1 0 0 1 432 65)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="28" fill="#10151f"><tspan x="0" y="0">Acento</tspan></text>
+    <text transform="matrix(1 0 0 1 432 550)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="54" fill="#10151f"><tspan x="0" y="0">#22B573</tspan></text>
+    <rect id="Texto" x="800" y="0" width="400" height="600" fill="#f4f5fa"/>
+    <text transform="matrix(1 0 0 1 832 65)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="28" fill="#10151f"><tspan x="0" y="0">Texto</tspan></text>
+    <text transform="matrix(1 0 0 1 832 550)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="54" fill="#10151f"><tspan x="0" y="0">#F4F5FA</tspan></text>
+  </g>
+  <g id="_06-tv-icono" data-name="06-tv-icono">
+  </g>
+  <g id="_07-tv-foreground" data-name="07-tv-foreground">
+  </g>
+  <g id="_08-tv-background" data-name="08-tv-background">
+  </g>
+  <g id="_09-tv-monocromo" data-name="09-tv-monocromo">
+  </g>
+  <g id="_10-tv-inicio" data-name="10-tv-inicio">
+  </g>
+  <g id="_11-banner-tv" data-name="11-banner-tv">
+  </g>
+  <g id="_12-banner-hd" data-name="12-banner-hd">
+  </g>
+  <g id="_13-logo-navegacion" data-name="13-logo-navegacion">
+  </g>
+  <g id="_14-remote-icono" data-name="14-remote-icono">
+  </g>
+  <g id="_15-remote-foreground" data-name="15-remote-foreground">
+  </g>
+  <g id="_16-remote-background" data-name="16-remote-background">
+  </g>
+  <g id="_17-remote-monocromo" data-name="17-remote-monocromo">
+  </g>
+</svg>

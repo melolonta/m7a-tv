@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400">
+  <title>13-logo-navegacion</title>
+  <g id="Layer_1" data-name="Layer 1">
+  </g>
+  <g id="_02-logo-horizontal" data-name="02-logo-horizontal">
+  </g>
+  <g id="_03-logo-blanco" data-name="03-logo-blanco">
+  </g>
+  <g id="_04-logo-negro" data-name="04-logo-negro">
+  </g>
+  <g id="_05-paleta" data-name="05-paleta">
+  </g>
+  <g id="_06-tv-icono" data-name="06-tv-icono">
+  </g>
+  <g id="_07-tv-foreground" data-name="07-tv-foreground">
+  </g>
+  <g id="_08-tv-background" data-name="08-tv-background">
+  </g>
+  <g id="_09-tv-monocromo" data-name="09-tv-monocromo">
+  </g>
+  <g id="_10-tv-inicio" data-name="10-tv-inicio">
+  </g>
+  <g id="_11-banner-tv" data-name="11-banner-tv">
+  </g>
+  <g id="_12-banner-hd" data-name="12-banner-hd">
+  </g>
+  <g id="_13-logo-navegacion" data-name="13-logo-navegacion">
+    <polygon id="M" points="40,324.639 40,75.361 101.442,75.361 184.828,192.978 268.213,75.361 338.433,75.361 338.433,324.639 269.969,324.639 269.969,184.201 184.828,301.818 108.464,190.345 108.464,324.639" fill="#f4f5fa"/>
+    <polygon id="_7" data-name="7" points="364.765,75.361 568.401,75.361 568.401,127.147 464.828,324.639 382.32,324.639 483.26,142.069 364.765,142.069" fill="#22b573"/>
+    <polygon id="A" points="488.527,324.639 607.9,75.361 674.608,75.361 793.981,324.639 715.862,324.639 641.254,159.624 566.646,324.639" fill="#f4f5fa"/>
+    <polygon id="A-centro" points="607.022,291.285 641.254,219.31 675.486,291.285" fill="#22b573"/>
+    <polygon id="T" points="858.934,131.536 994.107,131.536 994.107,168.401 946.708,168.401 946.708,268.464 906.332,268.464 906.332,168.401 858.934,168.401" fill="#22b573"/>
+    <polygon id="V" points="1002.006,131.536 1046.771,131.536 1081.003,221.944 1115.235,131.536 1160,131.536 1102.947,268.464 1059.06,268.464" fill="#22b573"/>
+  </g>
+  <g id="_14-remote-icono" data-name="14-remote-icono">
+  </g>
+  <g id="_15-remote-foreground" data-name="15-remote-foreground">
+  </g>
+  <g id="_16-remote-background" data-name="16-remote-background">
+  </g>
+  <g id="_17-remote-monocromo" data-name="17-remote-monocromo">
+  </g>
+</svg>

@@ -56,9 +56,7 @@ class TvSplashScreenTest {
         }
         compose.waitForIdle()
 
-        // Lowercase: the wordmark, not the app label, and a drawing rather than text. See
-        // `QuibloWordmark`.
-        compose.onNodeWithContentDescription("quiblo").assertIsDisplayed()
+        compose.onNodeWithContentDescription("M7A TV").assertIsDisplayed()
         compose.onNodeWithTag("splash_version_text").assertIsDisplayed()
         compose.onNodeWithText("v0.20.2").assertIsDisplayed()
     }

@@ -60,7 +60,7 @@ import dev.quiblo.tv.ui.sources.QrPanel
 import org.koin.compose.koinInject
 import dev.quiblo.feature.player.R as PlayerR
 
-private const val APP_PAGE = "https://github.com/quiblo-iptv/quiblo-app/releases/latest"
+private const val APP_PAGE = "https://github.com/melolonta/m7a-tv/releases/latest"
 
 /** The phone app Quiblo Remote: how to get it, the number that has to match, and the phones that may press. */
 @Composable

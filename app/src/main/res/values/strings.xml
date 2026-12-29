@@ -5,7 +5,7 @@
   Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 -->
 <resources>
-    <string name="app_name">Quiblo</string>
+    <string name="app_name">M7A TV</string>
     <string name="destination_home">Home</string>
     <string name="destination_live">Live</string>
     <string name="destination_vod">Movies</string>
@@ -20,7 +20,7 @@
     <!-- Profiles -->
     <!-- First launch (FREEZE.md Amendment 9). The essential text is on the screen; the link
          is the full version, and nothing depends on the reader following it. -->
-    <string name="consent_what_title">Quiblo</string>
+    <string name="consent_what_title">M7A TV</string>
     <string name="consent_what_body">A player for playlists you already have.
 
 It ships with no channels, no films and no way to find any. If you do not already have a playlist or an IPTV subscription, there is nothing here to watch yet — and this project will not help you find one.</string>
@@ -30,11 +30,11 @@ It ships with no channels, no films and no way to find any. If you do not alread
 
 Nothing you enter leaves this device except to the servers you name yourself. There is no account, no tracking, and no server of ours.
 
-Quiblo is free software under the GPLv3 and comes with no warranty of any kind.</string>
+M7A TV is based on Quiblo by The Quiblo Authors. It is free software under the GPLv3 and comes with no warranty of any kind.</string>
     <string name="consent_terms_link">Read the full terms</string>
     <string name="consent_start">Start watching</string>
 
-    <string name="profile_welcome">Welcome to Quiblo</string>
+    <string name="profile_welcome">Welcome to M7A TV</string>
     <string name="profile_who">Who is watching?</string>
     <string name="profile_detail">Favourites and what you have half-watched are kept per person. Playlists and settings are shared.</string>
     <string name="profile_add">Add profile</string>

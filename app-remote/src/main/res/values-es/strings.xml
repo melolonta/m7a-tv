@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="app_name">M7A Remote</string>
+  <string name="back">Atrás</string>
+  <string name="cancel">Cancelar</string>
+  <string name="allow_intro">Usa este celular como control y teclado de M7A TV en tu tele o computadora por Bluetooth. Para LG usa tu red Wi-Fi.</string>
+  <string name="allow_why">Android pide acceso a dispositivos cercanos. Solo buscamos M7A TV. Lo que escribes y los botones que presionas se quedan en tu red.</string>
+  <string name="allow_button">Permitir dispositivos cercanos</string>
+  <string name="allow_refused">Android no concedió el permiso. Puedes activarlo en la configuración de M7A Remote.</string>
+  <string name="allow_open_settings">Abrir configuración</string>
+  <string name="bluetooth_off">Activa Bluetooth para detectar televisores Android y computadoras.</string>
+  <string name="bluetooth_turn_on">Activar Bluetooth</string>
+  <string name="bluetooth_none">Este celular no tiene Bluetooth compatible.</string>
+  <string name="wifi_off">Conecta el celular a Wi-Fi para detectar televisores LG.</string>
+  <string name="find_yours">Tus dispositivos</string>
+  <string name="find_near">Cerca de ti</string>
+  <string name="find_connect">Toca para conectar</string>
+  <string name="find_awaited">Buscando…</string>
+  <string name="find_away">Fuera de alcance o M7A TV está cerrado</string>
+  <string name="find_looking">Buscando M7A TV…</string>
+  <string name="find_help">En la tele o computadora abre M7A TV → Configuración → M7A Remote. Deja esa pantalla abierta. Para LG usa la misma red Wi-Fi que el celular.</string>
+  <string name="find_forget">Olvidar %1$s</string>
+  <string name="find_forget_question">¿Olvidar %1$s?</string>
+  <string name="find_forget_detail">Para volver a conectarte tendrás que comparar el número en ambas pantallas.</string>
+  <string name="find_forget_yes">Olvidar</string>
+  <string name="find_other">Samsung o equipos sin M7A TV</string>
+  <string name="find_other_detail">Usa el celular como teclado Bluetooth. Solo admite letras del alfabeto inglés.</string>
+  <string name="find_licences">Software libre, GPLv3 · %1$s</string>
+  <string name="notice_lost">%1$s no respondió. Abre M7A TV ahí y vuelve a tocar el dispositivo.</string>
+  <string name="notice_refused">Se rechazó la conexión en %1$s.</string>
+  <string name="notice_not_waiting">%1$s no reconoce este celular. Abre Configuración → M7A Remote en ese equipo y vuelve a tocarlo aquí.</string>
+  <string name="notice_other_version">Actualiza %1$s y esta app para que sean compatibles.</string>
+  <string name="connecting">Conectando a %1$s…</string>
+  <string name="compare_question">¿Ves este número también en %1$s?</string>
+  <string name="compare_detail">Elige No si ves otro número o ninguno.</string>
+  <string name="compare_yes">Sí, coincide</string>
+  <string name="compare_no">No</string>
+  <string name="compare_wait">Ahora acepta en %1$s.</string>
+  <string name="pad_others">Otros televisores</string>
+  <string name="pad_type">Escribir en la tele</string>
+  <string name="pad_erase">Borrar una letra</string>
+  <string name="pad_up">Arriba</string>
+  <string name="pad_down">Abajo</string>
+  <string name="pad_left">Izquierda</string>
+  <string name="pad_right">Derecha</string>
+  <string name="pad_ok">Aceptar</string>
+  <string name="pad_back">Atrás</string>
+  <string name="pad_rewind">Retroceder</string>
+  <string name="pad_play_pause">Reproducir o pausar</string>
+  <string name="pad_forward">Avanzar</string>
+  <string name="pad_volume">Vol.</string>
+  <string name="pad_volume_down">Bajar volumen</string>
+  <string name="pad_volume_up">Subir volumen</string>
+  <string name="pad_mute">Silenciar</string>
+  <string name="pad_channel">Canal</string>
+  <string name="pad_channel_down">Canal anterior</string>
+  <string name="pad_channel_up">Canal siguiente</string>
+  <string name="keyboard_title">Teclado Bluetooth</string>
+  <string name="licences_title">Software libre</string>
+  <string name="licences_body">M7A Remote %1$s se basa en Quiblo y se ofrece sin garantía. Puedes usarlo, estudiarlo, modificarlo y compartirlo bajo la licencia GNU GPL v3.0 o posterior.</string>
+  <string name="licences_source">Código fuente</string>
+  <string name="licences_others">Componentes de las apps de Quiblo para Android</string>
+</resources>

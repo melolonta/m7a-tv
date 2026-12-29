@@ -55,7 +55,7 @@ private val LightColors = lightColorScheme(
     onError = QuibloOnErrorLight,
 )
 
-private val DarkColors = darkColorScheme(
+val M7aDarkColors = darkColorScheme(
     primary = QuibloPrimaryDark,
     onPrimary = QuibloOnPrimaryDark,
     primaryContainer = QuibloPrimaryContainerDark,
@@ -109,7 +109,7 @@ fun QuibloTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> DarkColors
+        darkTheme -> M7aDarkColors
         else -> LightColors
     }
 

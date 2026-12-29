@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_series_title">Series</string>
+  <string name="feature_series_empty">Tu fuente no incluye series.</string>
+  <!-- AC-PL-07: every failure gets a specific, human-readable message. -->
+  <string name="series_error_no_network">Sin internet. Revisa tu red y vuelve a intentar.</string>
+  <string name="series_error_timeout">El proveedor tardó en responder. Intenta en un momento.</string>
+  <string name="series_error_unreachable">No se pudo contactar al proveedor. Revisa tu conexión.</string>
+  <string name="series_error_provider_blocked">El proveedor rechaza temporalmente las solicitudes de esta cuenta. Espera unos minutos. Si continúa, contacta a tu proveedor.</string>
+  <string name="series_error_unauthorized">Cuenta rechazada. Revisa tus datos de acceso en Fuentes.</string>
+  <string name="series_error_expired">Suscripción vencida. Contacta a tu proveedor.</string>
+  <string name="series_error_disabled">Cuenta desactivada o bloqueada en el servidor.</string>
+  <string name="series_error_not_found">Tu proveedor no tiene episodios para esta serie.</string>
+  <string name="series_error_http_status">El proveedor respondió con un error (%1$d).</string>
+  <string name="series_error_unknown">No se pudo cargar la serie. Inténtalo de nuevo.</string>
+  <string name="series_error_retry">Reintentar</string>
+  <string name="series_back">Atrás</string>
+  <string name="series_no_episodes">Sin episodios disponibles</string>
+  <string name="series_play">Reproducir</string>
+  <string name="series_episode_label">Episodio %1$d: %2$s</string>
+  <string name="series_season_label">Temporada %1$d</string>
+  <string name="series_resume">Continuar T%1$d E%2$d · %3$s</string>
+  <string name="series_start_over">Ver desde el inicio</string>
+  <string name="series_like">Me gustó</string>
+  <string name="series_dislike">No me interesa</string>
+  <string name="series_remove_history">Quitar del historial</string>
+  <string name="series_refresh_metadata">Actualizar información</string>
+  <string name="series_refresh_working">Consultando datos…</string>
+  <string name="series_refresh_updated">Información actualizada.</string>
+  <string name="series_refresh_no_match">No hay información de este título.</string>
+  <string name="series_refresh_rate_limited">El servicio limitó las consultas. No hubo cambios. Intenta más tarde.</string>
+  <string name="series_refresh_key_rejected">Clave rechazada. No hubo cambios. Revísala en Configuración.</string>
+  <string name="series_refresh_unavailable">Servicio sin conexión. No hubo cambios.</string>
+  <string name="series_all_episodes">Todos los episodios</string>
+  <string name="series_merge_seasons">Agrupar temporadas</string>
+  <string name="series_newest_first">Más recientes primero</string>
+  <string name="series_episode_label_merged">T%1$d E%2$d: %3$s</string>
+</resources>

@@ -272,7 +272,7 @@ class PlayerSettingsStore(context: Context) : ProfileScopedStore {
      * Turning it off means no request is made at all, not that its answer is hidden.
      */
     val checkUpdatesOnLaunch: Flow<Boolean> = dataStore.data.map { preferences ->
-        preferences[booleanPreferencesKey(CHECK_UPDATES_ON_LAUNCH)] ?: true
+        preferences[booleanPreferencesKey(CHECK_UPDATES_ON_LAUNCH)] ?: false
     }
 
     suspend fun setCheckUpdatesOnLaunch(enabled: Boolean) {

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="remote_intro">Usa el celular como control y teclado Bluetooth en teles, decodificadores y computadoras compatibles. No requiere instalar nada en el otro equipo y funciona fuera de M7A TV.</string>
+  <string name="remote_permission">Android pide acceso a dispositivos cercanos. M7A TV solo lo usa en esta pantalla. No busca equipos ni registra pulsaciones.</string>
+  <string name="remote_permission_refused">Android no concedió el permiso. Actívalo en la configuración de M7A TV.</string>
+  <string name="remote_allow">Permitir Bluetooth</string>
+  <string name="remote_open_settings">Abrir configuración</string>
+  <string name="remote_off">Bluetooth desactivado.</string>
+  <string name="remote_turn_on">Activar Bluetooth</string>
+  <string name="remote_unsupported">Este celular no puede funcionar como teclado Bluetooth. Puede deberse al fabricante o a otra app de teclado activa.</string>
+  <string name="remote_starting">Iniciando…</string>
+  <string name="remote_connecting">Conectando a %1$s…</string>
+  <string name="remote_known">Conectar a</string>
+  <string name="remote_new">Otra tele</string>
+  <string name="remote_step_one">1. Permite que se detecte este celular.</string>
+  <string name="remote_be_found">Hacer visible</string>
+  <string name="remote_step_two">2. Abre la configuración de Bluetooth de la tele, busca un teclado o dispositivo nuevo y selecciona tu celular.</string>
+  <string name="remote_step_three">3. Confirma el mismo número en ambos equipos para ver las teclas aquí.</string>
+  <string name="remote_connected">Conectado a %1$s</string>
+  <string name="remote_type">Escribir en la tele</string>
+  <string name="remote_type_hint">El texto se envía al campo seleccionado en la tele.</string>
+  <string name="remote_untypable">El teclado Bluetooth solo admite letras del alfabeto inglés, números y signos. No se envió nada.</string>
+  <string name="remote_send">Enviar</string>
+  <string name="remote_erase">Borrar una letra</string>
+  <string name="remote_ok">Aceptar</string>
+  <string name="remote_up">Arriba</string>
+  <string name="remote_down">Abajo</string>
+  <string name="remote_left">Izquierda</string>
+  <string name="remote_right">Derecha</string>
+  <string name="remote_back">Atrás</string>
+  <string name="remote_home">Inicio</string>
+  <string name="remote_escape">Esc</string>
+  <string name="remote_escape_hint">Si Atrás no funciona, prueba Esc.</string>
+  <string name="remote_rewind">Retroceder</string>
+  <string name="remote_play_pause">Reproducir o pausar</string>
+  <string name="remote_forward">Avanzar</string>
+  <string name="remote_mute">Silenciar</string>
+  <string name="remote_volume_down">Bajar volumen</string>
+  <string name="remote_volume_up">Subir volumen</string>
+</resources>

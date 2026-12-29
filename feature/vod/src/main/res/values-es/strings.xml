@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_vod_title">Películas</string>
+  <string name="feature_vod_empty">Tu fuente no tiene películas.</string>
+  <string name="movie_back">Atrás</string>
+  <string name="movie_not_found">Esta película ya no está en tu fuente.</string>
+  <string name="movie_play">Reproducir</string>
+  <string name="movie_resume">Continuar desde %1$s</string>
+  <string name="movie_start_over">Ver desde el inicio</string>
+  <string name="movie_remove_history">Quitar del historial</string>
+  <!-- Two buttons rather than five stars. Pressing the filled one again takes the answer back. -->
+  <string name="movie_like">Me gustó</string>
+  <string name="movie_dislike">No me interesa</string>
+  <!-- Superseded by the shared runtime_* strings in :feature:browse, which write "1h 52m"
+         rather than "112 min" and are used by both apps. Kept rather than removed: it is a
+         translated string, and a translation deleted is a translation to be done again. -->
+  <string name="movie_minutes">%1$d min</string>
+  <string name="movie_overview_loading">Buscando sinopsis…</string>
+  <string name="movie_no_overview">No hay sinopsis para esta película.</string>
+  <string name="movie_refresh_metadata">Actualizar información</string>
+  <string name="movie_refresh_working">Consultando datos…</string>
+  <string name="movie_refresh_updated">Información actualizada.</string>
+  <string name="movie_refresh_no_match">No hay información de este título.</string>
+  <string name="movie_refresh_rate_limited">El servicio limitó las consultas. No hubo cambios. Intenta más tarde.</string>
+  <string name="movie_refresh_key_rejected">Clave rechazada. No hubo cambios. Revísala en Configuración.</string>
+  <string name="movie_refresh_unavailable">Servicio sin conexión. No hubo cambios.</string>
+</resources>

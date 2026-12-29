@@ -21,23 +21,17 @@ package dev.quiblo.designsystem.phone
 import androidx.compose.ui.graphics.Color
 import dev.quiblo.designsystem.QuibloColours
 
-/**
- * Static Material 3 palette.
- *
- * Used on devices without dynamic colour, and as the deliberate brand fallback. Ink and paper,
- * with tungsten — the warm light inside the mark's screen — as the one colour: a deep amber in
- * the light theme, where the bright one would not hold text, and the brand's own in the dark.
- */
+/** M7A uses a deeper green on light surfaces for contrast. */
 
 // Light scheme
-internal val QuibloPrimaryLight = Color(0xFF7C5800)
+internal val QuibloPrimaryLight = Color(0xFF00683F)
 internal val QuibloOnPrimaryLight = Color(0xFFFFFFFF)
-internal val QuibloPrimaryContainerLight = Color(0xFFFFDEA8)
-internal val QuibloOnPrimaryContainerLight = Color(0xFF271900)
-internal val QuibloSecondaryLight = Color(0xFF6C5C3F)
+internal val QuibloPrimaryContainerLight = Color(0xFFADF5CE)
+internal val QuibloOnPrimaryContainerLight = Color(0xFF002114)
+internal val QuibloSecondaryLight = Color(0xFF34664D)
 internal val QuibloOnSecondaryLight = Color(0xFFFFFFFF)
-internal val QuibloSecondaryContainerLight = Color(0xFFF6DFBB)
-internal val QuibloOnSecondaryContainerLight = Color(0xFF251A04)
+internal val QuibloSecondaryContainerLight = Color(0xFFC1EED6)
+internal val QuibloOnSecondaryContainerLight = Color(0xFF092B1D)
 internal val QuibloBackgroundLight = Color(0xFFF7F6F3)
 internal val QuibloOnBackgroundLight = Color(0xFF1B1C1F)
 internal val QuibloSurfaceLight = Color(0xFFFDFCF9)
@@ -60,13 +54,13 @@ internal val QuibloSurfaceContainerHighestLight = Color(0xFFE6E4DE)
 // side the two apps read as cousins rather than as one thing. The roles Material derives the
 // bars, sheets and cards from are pinned too, so nothing falls back to a tonal guess.
 internal val QuibloPrimaryDark = QuibloColours.Glow
-internal val QuibloOnPrimaryDark = Color(0xFF432C00)
-internal val QuibloPrimaryContainerDark = Color(0xFF3A2A10)
+internal val QuibloOnPrimaryDark = Color(0xFF032518)
+internal val QuibloPrimaryContainerDark = Color(0xFF103C2A)
 internal val QuibloOnPrimaryContainerDark = QuibloColours.GlowCore
-internal val QuibloSecondaryDark = Color(0xFFD9C4A0)
-internal val QuibloOnSecondaryDark = Color(0xFF3C2E15)
-internal val QuibloSecondaryContainerDark = Color(0x29F3F1EC)
-internal val QuibloOnSecondaryContainerDark = QuibloColours.Paper
+internal val QuibloSecondaryDark = Color(0xFF9DDAB9)
+internal val QuibloOnSecondaryDark = Color(0xFF073823)
+internal val QuibloSecondaryContainerDark = Color(0xFF103C2A)
+internal val QuibloOnSecondaryContainerDark = QuibloColours.GlowCore
 internal val QuibloBackgroundDark = QuibloColours.Ink
 internal val QuibloOnBackgroundDark = QuibloColours.Paper
 internal val QuibloSurfaceDark = QuibloColours.Ink

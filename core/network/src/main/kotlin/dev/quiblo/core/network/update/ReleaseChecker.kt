@@ -136,7 +136,7 @@ class ReleaseChecker(
     )
 
     companion object {
-        const val QUIBLO_REPOSITORY = "quiblo-iptv/quiblo-app"
+        const val QUIBLO_REPOSITORY = "melolonta/m7a-tv"
 
         /** What the television's APK is called on every release the lane has published. */
         const val TV_ASSET_PREFIX = "quiblo-tv-"

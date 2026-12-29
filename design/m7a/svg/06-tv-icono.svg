@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>06-tv-icono</title>
+  <g id="Layer_1" data-name="Layer 1">
+  </g>
+  <g id="_02-logo-horizontal" data-name="02-logo-horizontal">
+  </g>
+  <g id="_03-logo-blanco" data-name="03-logo-blanco">
+  </g>
+  <g id="_04-logo-negro" data-name="04-logo-negro">
+  </g>
+  <g id="_05-paleta" data-name="05-paleta">
+  </g>
+  <g id="_06-tv-icono" data-name="06-tv-icono">
+    <rect id="Fondo" x="0" y="0" width="512" height="512" fill="#10151f"/>
+    <polygon id="M" points="84,337.143 84,174.857 124,174.857 178.286,251.429 232.571,174.857 278.286,174.857 278.286,337.143 233.714,337.143 233.714,245.714 178.286,322.286 128.571,249.714 128.571,337.143" fill="#f4f5fa"/>
+    <polygon id="_7" data-name="7" points="295.429,174.857 428,174.857 428,208.571 360.571,337.143 306.857,337.143 372.571,218.286 295.429,218.286" fill="#22b573"/>
+  </g>
+  <g id="_07-tv-foreground" data-name="07-tv-foreground">
+  </g>
+  <g id="_08-tv-background" data-name="08-tv-background">
+  </g>
+  <g id="_09-tv-monocromo" data-name="09-tv-monocromo">
+  </g>
+  <g id="_10-tv-inicio" data-name="10-tv-inicio">
+  </g>
+  <g id="_11-banner-tv" data-name="11-banner-tv">
+  </g>
+  <g id="_12-banner-hd" data-name="12-banner-hd">
+  </g>
+  <g id="_13-logo-navegacion" data-name="13-logo-navegacion">
+  </g>
+  <g id="_14-remote-icono" data-name="14-remote-icono">
+  </g>
+  <g id="_15-remote-foreground" data-name="15-remote-foreground">
+  </g>
+  <g id="_16-remote-background" data-name="16-remote-background">
+  </g>
+  <g id="_17-remote-monocromo" data-name="17-remote-monocromo">
+  </g>
+</svg>

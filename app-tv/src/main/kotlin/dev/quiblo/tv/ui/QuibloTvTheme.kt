@@ -19,31 +19,16 @@
 package dev.quiblo.tv.ui
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import dev.quiblo.designsystem.QuibloColours
 import dev.quiblo.designsystem.QuibloShapes
+import dev.quiblo.designsystem.phone.M7aDarkColors
 
-/**
- * Always dark, and deliberately not the phone theme. Ink and paper, with tungsten — the light
- * inside the mark's screen — as the one colour.
- *
- * A television is watched at a distance in a dim room. The phone app's light theme would
- * be glaring there, and following the system setting is meaningless on a device that has
- * no daylight mode worth speaking of.
- */
+/** Keep the television dark with raised surfaces for viewing at a distance. */
 @Composable
 fun QuibloTvTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = darkColorScheme(
-            primary = QuibloColours.Glow,
-            onPrimary = Color(0xFF432C00),
-            background = QuibloColours.Ink,
-            surface = QuibloColours.Ink2,
-            onBackground = QuibloColours.Paper,
-            onSurface = QuibloColours.Paper,
-        ),
+        colorScheme = M7aDarkColors.copy(surface = QuibloColours.Ink2),
         shapes = QuibloShapes,
         content = content,
     )

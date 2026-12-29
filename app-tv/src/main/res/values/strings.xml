@@ -5,7 +5,7 @@
   Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 -->
 <resources>
-    <string name="tv_app_name">Quiblo</string>
+    <string name="tv_app_name">M7A TV</string>
 
     <string name="tv_tab_search">Search</string>
     <string name="tv_tab_live">Live</string>
@@ -13,22 +13,22 @@
     <string name="tv_tab_movies">Movies</string>
     <string name="tv_tab_series">Series</string>
     <string name="tv_tab_favourites">Favourites</string>
-    <string name="tv_back_again_to_close">Press back again to close Quiblo</string>
+    <string name="tv_back_again_to_close">Press back again to close M7A TV</string>
     <string name="tv_settings">Settings</string>
 
     <!-- First launch (FREEZE.md Amendment 9). The essential text is here rather than only
          behind the link, because a television has no browser worth using. -->
-    <string name="tv_consent_what_title">Quiblo</string>
+    <string name="tv_consent_what_title">M7A TV</string>
     <string name="tv_consent_what_body">A player for playlists you already have.\n\nIt ships with no channels, no films and no way to find any. If you do not already have a playlist or an IPTV subscription, there is nothing here to watch yet — and this project will not help you find one.</string>
     <string name="tv_consent_next">Next</string>
     <string name="tv_consent_terms_title">Before you start</string>
-    <string name="tv_consent_terms_body">You add your own sources, and you are responsible for them — including whether watching them is legal where you live.\n\nNothing you enter leaves this device except to the servers you name yourself. There is no account, no tracking, and no server of ours.\n\nThe one exception is the update check: unless you turn it off in Settings, Quiblo asks its own releases page once each time it opens whether a newer version exists. It sends nothing about you.\n\nQuiblo is free software under the GPLv3 and comes with no warranty of any kind.</string>
+    <string name="tv_consent_terms_body">You add your own sources, and you are responsible for them — including whether watching them is legal where you live.\n\nNothing you enter leaves this device except to the servers you name yourself. There is no account, no tracking, and no server of ours.\n\nThe one exception is the update check: if you turn it on in Settings, M7A TV asks its own releases page once each time it opens whether a newer version exists. It sends nothing about you.\n\nM7A TV is based on Quiblo by The Quiblo Authors. It is free software under the GPLv3 and comes with no warranty of any kind.</string>
     <string name="tv_consent_terms_link">The full terms are at quiblo-iptv.github.io/quiblo-wiki/wiki/terms</string>
     <string name="tv_consent_start">Start watching</string>
     <!-- The third page. A viewer who has just agreed to the terms has nothing to watch until
          they add a source, and the alternative was leaving them to find it in Settings. -->
     <string name="tv_consent_playlist_title">Your playlist</string>
-    <string name="tv_consent_playlist_body">Add the M3U playlist or Xtream account you already have, and Quiblo will load it now.\n\nYou can do this later instead — it is under Settings, in Playlists and accounts.</string>
+    <string name="tv_consent_playlist_body">Add the M3U playlist or Xtream account you already have, and M7A TV will load it now.\n\nYou can do this later instead — it is under Settings, in Playlists and accounts.</string>
     <string name="tv_consent_playlist_phone">Use your phone</string>
     <string name="tv_consent_playlist_add">Type it here</string>
     <string name="tv_consent_playlist_skip">Skip for later</string>
@@ -44,7 +44,7 @@ Make one on the page below — it is quicker on a phone than on a remote — the
     <string name="tv_consent_metadata_skip">Skip for later</string>
 
     <!-- Profiles -->
-    <string name="tv_profile_welcome">Welcome to Quiblo</string>
+    <string name="tv_profile_welcome">Welcome to M7A TV</string>
     <string name="tv_profile_who">Who is watching?</string>
     <string name="tv_profile_detail">Favourites and what you have half-watched are kept per person. Everything else is shared.</string>
     <string name="tv_profile_add">Add profile</string>
@@ -197,16 +197,16 @@ Make one on the page below — it is quicker on a phone than on a remote — the
 
     <!-- Quiblo Remote, the phone app: its row in the settings and the screen behind it. -->
     <string name="tv_settings_remote">Remote</string>
-    <string name="tv_remote_app">Quiblo Remote</string>
-    <string name="tv_remote_app_detail">An app for your Android phone, with the arrows and a keyboard in any language. It talks to Quiblo over Bluetooth and needs no Wi-Fi.</string>
+    <string name="tv_remote_app">M7A Remote</string>
+    <string name="tv_remote_app_detail">An app for your Android phone, with the arrows and a keyboard in any language. It talks to M7A TV over Bluetooth and needs no Wi-Fi.</string>
     <string name="tv_remote_open">Open</string>
-    <string name="tv_remote_step_install">1. Install Quiblo Remote on your Android phone. The code opens the page it is on.</string>
-    <string name="tv_remote_step_find">2. Open it near this screen, and tap this Quiblo when it is found.</string>
+    <string name="tv_remote_step_install">1. Install M7A Remote on your Android phone. The code opens the page it is on.</string>
+    <string name="tv_remote_step_find">2. Open it near this screen, and tap this M7A TV when it is found.</string>
     <string name="tv_remote_step_number">3. A number comes up here and on the phone. If it is the same one, say yes on both.</string>
     <string name="tv_remote_private">Only the phones you say yes to can press anything here. After the first time they connect by themselves.</string>
     <string name="tv_remote_starting">Getting Bluetooth ready…</string>
     <string name="tv_remote_ask">Android asks before a phone may find this television. Press Allow, and say yes to Nearby devices.</string>
-    <string name="tv_remote_ask_detail">If nothing is asked, allow Nearby devices for Quiblo in the television’s own settings.</string>
+    <string name="tv_remote_ask_detail">If nothing is asked, allow Nearby devices for M7A TV in the television’s own settings.</string>
     <string name="tv_remote_allow">Allow</string>
     <string name="tv_remote_off">Bluetooth is off on this television. Turn it on in the television’s own settings, and this screen carries on by itself.</string>
     <string name="tv_remote_none">This television has no Bluetooth that a phone can find.</string>
@@ -273,12 +273,12 @@ Make one on the page below — it is quicker on a phone than on a remote — the
     <!-- FEAT-035: the last playback failures, and whose side each was on. Memory only. -->
     <string name="tv_settings_playback_log">Playback log</string>
     <string name="tv_settings_playback_log_detail">The last 20 times a stream failed on this television, and whose side the problem was on. Kept in memory only: it is gone when the app closes, and nothing is sent anywhere.</string>
-    <string name="tv_settings_playback_log_empty">Nothing has failed since Quiblo was opened.</string>
+    <string name="tv_settings_playback_log_empty">Nothing has failed since M7A TV was opened.</string>
     <string name="tv_settings_updates">Updates</string>
     <string name="tv_settings_update_on_launch">Check on launch</string>
-    <string name="tv_settings_update_on_launch_detail">Quiblo is installed from an APK, so nothing tells you when a newer one exists. On, the app asks its own releases page once each time it opens. Off makes no request at all.</string>
+    <string name="tv_settings_update_on_launch_detail">M7A TV is installed from an APK, so nothing tells you when a newer one exists. On, the app asks its own releases page once each time it opens. Off makes no request at all.</string>
     <string name="tv_update_available_title">New version available</string>
-    <string name="tv_update_available_body">Quiblo %1$s has been released. You are on %2$s.</string>
+    <string name="tv_update_available_body">M7A TV %1$s has been released. You are on %2$s.</string>
     <string name="tv_update_now">Update now</string>
     <string name="tv_update_later">Later</string>
     <string name="tv_settings_categories">Categories</string>
@@ -324,7 +324,7 @@ Make one on the page below — it is quicker on a phone than on a remote — the
     <string name="tv_settings_backup_working">Working…</string>
     <string name="tv_settings_backup_exported">Exported %1$d bytes.</string>
     <string name="tv_settings_backup_imported">Restored %1$d sources and %2$d favourites.</string>
-    <string name="tv_settings_backup_rejected">That backup was written by a newer version of Quiblo (format %1$d, this build reads %2$d). Update the app and try again.</string>
+    <string name="tv_settings_backup_rejected">That backup was written by a newer version of M7A TV (format %1$d, this build reads %2$d). Update the app and try again.</string>
     <string name="tv_settings_backup_failed">That file could not be read.</string>
 
     <!-- Service attribution. TMDB's terms require this sentence wherever their data appears. -->
@@ -333,7 +333,7 @@ Make one on the page below — it is quicker on a phone than on a remote — the
 
     <!-- About and licences (AC-LEGAL-03) -->
     <string name="tv_settings_about">About</string>
-    <string name="tv_settings_version_label">Quiblo for television</string>
+    <string name="tv_settings_version_label">M7A TV for television</string>
     <string name="tv_settings_version_detail">Version %1$s</string>
 
     <!-- Check for updates. A television has no store to update this app from, so the app has to
@@ -357,7 +357,7 @@ Make one on the page below — it is quicker on a phone than on a remote — the
     <string name="tv_settings_update_no_checksum">That release published no checksum, so nothing could be verified. Nothing was downloaded.</string>
     <string name="tv_settings_update_installer_refused">This television would not open the installer. The file is downloaded — install it from a file manager.</string>
     <string name="tv_settings_licenses_label">Open source licences</string>
-    <string name="tv_settings_licenses_detail">Quiblo is free software under the GNU General Public License v3.0 or later. It ships the following third-party components.</string>
+    <string name="tv_settings_licenses_detail">M7A TV is based on Quiblo by The Quiblo Authors. It is free software under the GNU General Public License v3.0 or later. It ships the following third-party components.</string>
     <string name="tv_settings_licenses_show">Show</string>
     <string name="tv_settings_licenses_hide">Hide</string>
 

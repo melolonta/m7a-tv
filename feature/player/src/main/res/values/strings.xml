@@ -60,8 +60,8 @@
     <string name="player_error_network">Lost the connection to this stream.</string>
     <string name="player_error_unreachable">Could not reach this stream.</string>
     <string name="player_error_timeout">This stream did not respond in time.</string>
-    <string name="player_error_format">This stream is in a format Quiblo cannot play.</string>
-    <string name="player_error_drm">This stream is copy-protected. Quiblo does not support DRM.</string>
+    <string name="player_error_format">This stream is in a format M7A TV cannot play.</string>
+    <string name="player_error_drm">This stream is copy-protected. M7A TV does not support DRM.</string>
     <string name="player_error_gone">This stream is no longer available at that address.</string>
     <string name="player_error_auth">Your provider did not accept this account\'s username or password.</string>
     <string name="player_error_refused">Your provider refused this stream. It may be in use on another screen.</string>
@@ -76,7 +76,7 @@
     <string name="player_side_connection">Your connection</string>
     <string name="player_side_subscription">Your subscription</string>
     <string name="player_side_provider">Your provider</string>
-    <string name="player_side_quiblo">Quiblo</string>
+    <string name="player_side_quiblo">M7A TV</string>
     <string name="player_side_unknown">Not sure</string>
 
     <string name="player_verdict_offline">This device is not connected to the internet.</string>
@@ -86,13 +86,13 @@
     <string name="player_verdict_credentials">Your provider no longer accepts this username or password.</string>
     <string name="player_verdict_limit_count">Your account is already in use on %1$d of %2$d allowed screens.</string>
     <string name="player_verdict_limit">Your account is already in use on every screen it allows.</string>
-    <string name="player_verdict_provider_down">Your provider\'s server is not responding. This device and Quiblo are fine.</string>
+    <string name="player_verdict_provider_down">Your provider\'s server is not responding. This device and M7A TV are fine.</string>
     <string name="player_verdict_blocking">Your provider is temporarily refusing requests from this device.</string>
     <string name="player_verdict_channel_offline">Your subscription is active, but this channel is not broadcasting right now.</string>
     <string name="player_verdict_channel_missing">Your provider has nothing at this channel\'s address right now.</string>
-    <string name="player_verdict_format">The stream is reachable, but Quiblo cannot play its format on this device.</string>
-    <string name="player_verdict_app">Quiblo hit an error playing a working stream. This is a bug in Quiblo.</string>
-    <string name="player_verdict_undetermined">Could not tell whether the problem is your account, the provider or Quiblo.</string>
+    <string name="player_verdict_format">The stream is reachable, but M7A TV cannot play its format on this device.</string>
+    <string name="player_verdict_app">M7A TV hit an error playing a working stream. This is a bug in M7A TV.</string>
+    <string name="player_verdict_undetermined">Could not tell whether the problem is your account, the provider or M7A TV.</string>
 
     <string name="player_advice_offline">Check the Wi-Fi or network connection, then try again.</string>
     <string name="player_advice_expired">Renew with your provider, then try again.</string>
@@ -178,6 +178,6 @@
     <string name="player_info_model">Model</string>
     <string name="player_info_display">Display</string>
     <string name="player_info_refresh_rates">Refresh rates</string>
-    <string name="player_info_app">Quiblo</string>
+    <string name="player_info_app">M7A TV</string>
     <string name="player_info_unknown">—</string>
 </resources>

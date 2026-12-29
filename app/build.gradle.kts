@@ -53,7 +53,7 @@ android {
     namespace = "dev.quiblo.player"
 
     defaultConfig {
-        applicationId = "dev.quiblo.player"
+        applicationId = "tech.m7a.player"
         versionCode = 70
         versionName = "0.39.2"
     }

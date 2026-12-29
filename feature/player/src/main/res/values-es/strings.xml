@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_player_title">Reproductor</string>
+  <string name="feature_player_empty">Aquí se abre la reproducción.</string>
+  <string name="player_play">Reproducir</string>
+  <string name="player_pause">Pausar</string>
+  <string name="player_back">Atrás</string>
+  <string name="player_retry">Reintentar</string>
+  <string name="player_tracks">Audio y subtítulos</string>
+  <string name="player_audio">Audio</string>
+  <string name="player_subtitles">Subtítulos</string>
+  <string name="player_subtitles_off">Desactivado</string>
+  <!-- INC-F10: a subtitle file from the device, for a film whose panel supplies none. -->
+  <string name="player_subtitles_add_file">Agregar archivo de subtítulos…</string>
+  <string name="player_subtitles_remove_file">Quitar archivo agregado</string>
+  <string name="player_subtitles_attached">Archivo cargado. Elígelo en Subtítulos.</string>
+  <string name="player_subtitles_not_subtitles">El archivo no parece contener subtítulos.</string>
+  <string name="player_subtitles_unreadable">No se pudo abrir el archivo.</string>
+  <string name="player_subtitles_too_large">El archivo es demasiado grande para ser de subtítulos.</string>
+  <string name="player_subtitles_no_picker">No hay una app para elegir archivos.</string>
+  <string name="player_subtitles_failed">No se cargaron los subtítulos. La película continuará sin ellos.</string>
+  <string name="player_subtitles_untitled">Subtítulos</string>
+  <string name="player_subtitles_fetching">%1$s (cargando…)</string>
+  <string name="player_subtitles_unavailable">%1$s (no disponible)</string>
+  <!-- INC-F11: how subtitles look, set from inside the player where the effect is visible. -->
+  <string name="player_subtitles_size">Tamaño de subtítulos</string>
+  <string name="player_subtitles_text_colour">Color de subtítulos</string>
+  <string name="player_subtitles_background">Fondo de subtítulos</string>
+  <string name="player_subtitles_match_system">Usar el del sistema</string>
+  <string name="player_subtitles_size_small">Pequeño</string>
+  <string name="player_subtitles_size_medium">Mediano</string>
+  <string name="player_subtitles_size_large">Grande</string>
+  <string name="player_subtitles_size_extra_large">Muy grande</string>
+  <string name="player_subtitles_colour_white">Blanco</string>
+  <string name="player_subtitles_colour_yellow">Amarillo</string>
+  <string name="player_subtitles_colour_black">Negro</string>
+  <string name="player_subtitles_background_none">Ninguno</string>
+  <string name="player_subtitles_background_light">Tenue</string>
+  <string name="player_subtitles_background_solid">Sólido</string>
+  <string name="player_close">Cerrar</string>
+  <string name="player_live">EN VIVO</string>
+  <!-- No "of N": a stream that has played gets three attempts, one that has not yet gets two. -->
+  <string name="player_reconnecting">Reconectando… (intento %1$d)</string>
+  <!--
+      Spoken, not shown. A spinner says nothing to a screen reader, so buffering and
+      failure are announced instead of leaving the user with silence and a still frame.
+    -->
+  <string name="player_a11y_buffering">Búfer</string>
+  <!-- AC-PLAY-05: a specific message, never a bare "Error" or a stack trace. -->
+  <string name="player_error_network">Se perdió la conexión con la transmisión.</string>
+  <string name="player_error_unreachable">No se pudo conectar a la transmisión.</string>
+  <string name="player_error_timeout">La transmisión tardó demasiado en responder.</string>
+  <string name="player_error_format">M7A TV no admite este formato.</string>
+  <string name="player_error_drm">Transmisión protegida. M7A TV no admite DRM.</string>
+  <string name="player_error_gone">La transmisión ya no está disponible en esa dirección.</string>
+  <string name="player_error_auth">El proveedor rechazó el usuario o la contraseña.</string>
+  <string name="player_error_refused">El proveedor rechazó la transmisión. Puede estar en uso en otra pantalla.</string>
+  <string name="player_error_unknown">No se pudo reproducir la transmisión.</string>
+  <!--
+      FEAT-035: whose side a failure is on. One heading per side, one sentence per verdict, one
+      piece of advice. Plain words, one sentence each: these are read from a sofa, by somebody
+      deciding whether to phone their provider.
+    -->
+  <string name="player_checking_why">Buscando la causa…</string>
+  <string name="player_side_connection">Tu conexión</string>
+  <string name="player_side_subscription">Tu suscripción</string>
+  <string name="player_side_provider">Tu proveedor</string>
+  <string name="player_side_quiblo">M7A TV</string>
+  <string name="player_side_unknown">Causa desconocida</string>
+  <string name="player_verdict_offline">Este dispositivo no tiene internet.</string>
+  <string name="player_verdict_expired_on">Tu suscripción venció el %1$s.</string>
+  <string name="player_verdict_expired">Tu suscripción venció.</string>
+  <string name="player_verdict_disabled">El proveedor desactivó tu cuenta.</string>
+  <string name="player_verdict_credentials">El proveedor ya no acepta el usuario o la contraseña.</string>
+  <string name="player_verdict_limit_count">Ya usas %1$d de las %2$d pantallas permitidas.</string>
+  <string name="player_verdict_limit">Ya usas todas las pantallas permitidas.</string>
+  <string name="player_verdict_provider_down">El servidor del proveedor no responde. Tu dispositivo y M7A TV funcionan bien.</string>
+  <string name="player_verdict_blocking">El proveedor rechaza temporalmente las solicitudes de este equipo.</string>
+  <string name="player_verdict_channel_offline">Tu suscripción está activa, pero el canal no transmite en este momento.</string>
+  <string name="player_verdict_channel_missing">El proveedor no tiene contenido en esta dirección por ahora.</string>
+  <string name="player_verdict_format">La señal está disponible, pero este equipo no admite el formato en M7A TV.</string>
+  <string name="player_verdict_app">La señal funciona, pero hubo un error en M7A TV al reproducirla.</string>
+  <string name="player_verdict_undetermined">No se pudo identificar si la falla es de la cuenta, el proveedor o M7A TV.</string>
+  <string name="player_advice_offline">Revisa tu conexión a la red y vuelve a intentar.</string>
+  <string name="player_advice_expired">Renueva con tu proveedor y vuelve a intentar.</string>
+  <string name="player_advice_disabled">Contacta a tu proveedor.</string>
+  <string name="player_advice_credentials">Confirma con tu proveedor el usuario y la contraseña de esta fuente.</string>
+  <string name="player_advice_limit">Detén la reproducción en otra pantalla y vuelve a intentar.</string>
+  <string name="player_advice_provider_down">Intenta más tarde.</string>
+  <string name="player_advice_blocking">Espera unos minutos y vuelve a intentar.</string>
+  <string name="player_advice_channel_offline">Prueba otro canal.</string>
+  <string name="player_advice_report">Repórtalo con los datos de abajo.</string>
+  <string name="player_advice_undetermined">Vuelve a intentar. Si la falla continúa, revisa los datos de abajo.</string>
+  <string name="player_copy_details">Copiar detalles</string>
+  <string name="player_details_copied">Detalles copiados</string>
+  <string name="player_start_over">Volver al inicio</string>
+  <string name="player_swap_lock">Mover el botón de bloqueo al otro lado</string>
+  <string name="player_lock">Bloquear pantalla</string>
+  <string name="player_unlock">Desbloquear pantalla</string>
+  <string name="player_skip_back">Retroceder %1$d segundos</string>
+  <string name="player_skip_forward">Avanzar %1$d segundos</string>
+  <string name="player_aspect_ratio">Proporción: %1$s</string>
+  <string name="player_aspect_fit">Ajustar</string>
+  <string name="player_aspect_fill">Llenar</string>
+  <string name="player_aspect_zoom">Zoom</string>
+  <string name="player_aspect_stretch">Estirar</string>
+  <string name="player_brightness">Brillo</string>
+  <string name="player_volume">Volumen</string>
+  <!--
+      FEAT-040: the playback info overlay. A debugging aid a viewer screenshots for a bug report,
+      so the labels are short and the values are the engine's own words, untranslated.
+    -->
+  <string name="player_info_open">Datos de reproducción</string>
+  <string name="player_info_title">Reproducción · %1$s</string>
+  <string name="player_info_collecting">Recopilando…</string>
+  <string name="player_info_section_stream">Transmisión</string>
+  <string name="player_info_section_video">Video</string>
+  <string name="player_info_section_audio">Audio</string>
+  <string name="player_info_section_frames">Cuadros</string>
+  <string name="player_info_section_network">Red</string>
+  <string name="player_info_section_recovery">Recuperación</string>
+  <string name="player_info_section_device">Dispositivo</string>
+  <string name="player_info_state">Estado</string>
+  <string name="player_info_kind">Tipo</string>
+  <string name="player_info_kind_live">En vivo</string>
+  <string name="player_info_kind_vod">Película o episodio</string>
+  <string name="player_info_playing">en reproducción</string>
+  <string name="player_info_paused">en pausa</string>
+  <string name="player_info_container">Contenedor</string>
+  <string name="player_info_position">Posición</string>
+  <string name="player_info_buffered">Tiempo precargado</string>
+  <string name="player_info_buffer_setting">Búfer · límite</string>
+  <string name="player_info_no_cap">ninguno</string>
+  <string name="player_info_engine_items">Elementos en este motor</string>
+  <string name="player_info_codec">Códec</string>
+  <string name="player_info_size">Tamaño</string>
+  <string name="player_info_bitrate">Tasa de bits</string>
+  <string name="player_info_range">Rango</string>
+  <string name="player_info_decoder">Decodificador</string>
+  <string name="player_info_hardware">hardware</string>
+  <string name="player_info_software">SOFTWARE</string>
+  <string name="player_info_software_allowed">Software permitido</string>
+  <string name="player_info_yes">sí</string>
+  <string name="player_info_no">no</string>
+  <string name="player_info_history">Decodificadores iniciados</string>
+  <string name="player_info_per_second">Mostrados/s · perdidos/s</string>
+  <string name="player_info_totals">Mostrados · perdidos · omitidos</string>
+  <string name="player_info_worst">Peor racha · hasta cuadro clave</string>
+  <string name="player_info_section_timing">En pantalla</string>
+  <string name="player_info_gap">Intervalo promedio · mín.–máx.</string>
+  <string name="player_info_spread">Variación · saltos irregulares</string>
+  <string name="player_info_last_second">Último segundo</string>
+  <string name="player_info_estimate">Estimación</string>
+  <string name="player_info_received">Recibido</string>
+  <string name="player_info_last_byte">Último byte</string>
+  <string name="player_info_last_byte_ago">Hace %1$s</string>
+  <string name="player_info_retries">Reintentos · recargas · carga</string>
+  <string name="player_info_reloads">Recargas por pausa · saltos · decodificador · directo</string>
+  <string name="player_info_last_error">Último error</string>
+  <string name="player_info_model">Modelo</string>
+  <string name="player_info_display">Pantalla</string>
+  <string name="player_info_refresh_rates">Frecuencias de actualización</string>
+  <string name="player_info_app">M7A TV</string>
+  <string name="player_info_unknown">—</string>
+</resources>

@@ -36,7 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import dev.quiblo.designsystem.QuibloMark
+import dev.quiblo.designsystem.RemoteMark
 import dev.quiblo.remote.R
 
 /** The mark and the name, over everything that is not the remote itself. */
@@ -47,7 +47,7 @@ internal fun Brand(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        QuibloMark(modifier = Modifier.size(36.dp), colour = MaterialTheme.colorScheme.onBackground, lit = true)
+        RemoteMark(modifier = Modifier.size(36.dp), colour = MaterialTheme.colorScheme.onBackground)
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineSmall,

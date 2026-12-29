@@ -39,14 +39,9 @@ val QuibloDisplayFamily = FontFamily(
 )
 
 /**
- * The name as the wordmark writes it, for whoever cannot see the picture. Lowercase is the brand,
- * not a typo: q, b and o are three screens held apart by straight strokes, and capitals would
- * break the rhythm.
- *
- * The app's *label* — on the launcher, in settings — stays "Quiblo", because a label is a name in
- * a sentence and the wordmark is a picture of one.
+ * Accessible label for the M7A TV header.
  */
-const val QUIBLO_WORDMARK = "quiblo"
+const val QUIBLO_WORDMARK = "M7A TV"
 
 /** The brand's colours. Everything is ink and paper; the only colour is the light in the screen. */
 object QuibloColours {
@@ -59,12 +54,12 @@ object QuibloColours {
     /** The mark, the wordmark, text. Warm white rather than pure, so it does not glare. */
     val Paper = Color(0xFFF3F1EC)
 
-    /** Tungsten: the light inside the screen, and the accent. */
-    val Glow = Color(0xFFFFB648)
+    /** M7A green from the master artwork. */
+    val Glow = Color(0xFF22B573)
 
     /** The hot centre of the light. */
-    val GlowCore = Color(0xFFFFD58A)
+    val GlowCore = Color(0xFF91F1C1)
 
     /** The glow's edge, and only that. */
-    val Ember = Color(0xFFFF6A3D)
+    val Ember = Color(0xFF08764B)
 }

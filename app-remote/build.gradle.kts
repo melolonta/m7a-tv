@@ -47,7 +47,7 @@ android {
     namespace = "dev.quiblo.remote"
 
     defaultConfig {
-        applicationId = "dev.quiblo.remote"
+        applicationId = "tech.m7a.remote"
         // Android 11 would want to know where the phone is before it lets an app look for Bluetooth devices.
         minSdk = 31
         versionCode = 70

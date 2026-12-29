@@ -4,6 +4,16 @@
   Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 -->
 
+# M7A TV
+
+Versión independiente basada en [Quiblo 0.39.2](https://github.com/quiblo-iptv/quiblo-app/tree/v0.39.2), con español de México, identidad visual propia y almacenamiento local. Conserva la licencia GPLv3 o posterior y los créditos originales.
+
+Para generar las APK de prueba en Windows, ejecuta ` .\gradlew.bat :app:assembleDebug :app-tv:assembleDebug :app-remote:assembleDebug` desde la raíz con JDK 21 y Android SDK 37. El [editable y los recursos de marca](design/m7a/) se incluyen junto al código.
+
+La documentación que sigue corresponde al proyecto original. Sus descargas y versiones pertenecen a Quiblo.
+
+---
+
 <div align="center">
 
 <picture>

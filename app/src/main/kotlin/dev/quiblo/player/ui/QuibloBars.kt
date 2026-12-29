@@ -75,9 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.quiblo.designsystem.ProfileAvatar
-import dev.quiblo.designsystem.QUIBLO_WORDMARK
 import dev.quiblo.designsystem.QuibloDisplayFamily
-import dev.quiblo.designsystem.QuibloMark
 import dev.quiblo.designsystem.QuibloWordmark
 
 /**
@@ -197,10 +195,8 @@ internal fun QuibloTopBar(
 private fun Lockup(colour: Color, modifier: Modifier = Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = QUIBLO_WORDMARK },
+        modifier = modifier,
     ) {
-        QuibloMark(colour = colour, modifier = Modifier.size(LOCKUP_MARK_SIZE))
-        Spacer(modifier = Modifier.width(LOCKUP_GAP))
         QuibloWordmark(height = LOCKUP_WORD_HEIGHT, colour = colour)
     }
 }
@@ -344,8 +340,6 @@ private fun Tab(item: TabBarItem, isSelected: Boolean, onClick: () -> Unit, modi
 }
 
 // The television's lockup proportions, at a phone's size.
-private val LOCKUP_MARK_SIZE = 26.dp
-private val LOCKUP_GAP = 8.dp
 private val LOCKUP_WORD_HEIGHT = 21.dp
 private val BAR_HEIGHT = 48.dp
 private val AVATAR_SIZE = 32.dp

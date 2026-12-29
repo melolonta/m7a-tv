@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="tv_app_name">M7A TV</string>
+  <string name="tv_tab_search">Buscar</string>
+  <string name="tv_tab_live">En vivo</string>
+  <string name="tv_tab_for_you">Inicio</string>
+  <string name="tv_tab_movies">Películas</string>
+  <string name="tv_tab_series">Series</string>
+  <string name="tv_tab_favourites">Favoritos</string>
+  <string name="tv_back_again_to_close">Presiona Atrás otra vez para cerrar M7A TV</string>
+  <string name="tv_settings">Configuración</string>
+  <!-- First launch (FREEZE.md Amendment 9). The essential text is here rather than only
+         behind the link, because a television has no browser worth using. -->
+  <string name="tv_consent_what_title">M7A TV</string>
+  <string name="tv_consent_what_body">Reproduce tus propias listas.\n\nLa app no incluye canales, películas ni un buscador de proveedores. Necesitas una lista o una suscripción IPTV para ver contenido.</string>
+  <string name="tv_consent_next">Siguiente</string>
+  <string name="tv_consent_terms_title">Antes de empezar</string>
+  <string name="tv_consent_terms_body">Tú agregas las fuentes y eres responsable de que su uso sea legal donde vives.\n\nTus datos se quedan en este equipo salvo lo que se envía a los servidores que eliges. No hay cuentas, rastreo ni servidor propio.\n\nSi activas la búsqueda de actualizaciones, la app consulta GitHub al abrirse sin enviar datos personales.\n\nM7A TV se basa en Quiblo, de The Quiblo Authors. Es software libre bajo la GPLv3 y se ofrece sin garantía.</string>
+  <string name="tv_consent_terms_link">Consulta los términos originales en quiblo-iptv.github.io/quiblo-wiki/wiki/terms</string>
+  <string name="tv_consent_start">Empezar a ver</string>
+  <!-- The third page. A viewer who has just agreed to the terms has nothing to watch until
+         they add a source, and the alternative was leaving them to find it in Settings. -->
+  <string name="tv_consent_playlist_title">Tu lista</string>
+  <string name="tv_consent_playlist_body">Agrega tu lista M3U o cuenta Xtream para cargarla ahora.\n\nTambién puedes hacerlo después en Configuración → Listas y cuentas.</string>
+  <string name="tv_consent_playlist_phone">Usar el celular</string>
+  <string name="tv_consent_playlist_add">Escribir aquí</string>
+  <string name="tv_consent_playlist_skip">Omitir por ahora</string>
+  <string name="tv_consent_playlist_not_now">Ahora no</string>
+  <string name="tv_consent_playlist_retry">Reintentar</string>
+  <!-- The fourth page. Nothing on screen says a metadata key exists, so a viewer who never
+         opens Settings never finds out why their films have no posters. -->
+  <string name="tv_consent_metadata_title">Pósters y sinopsis</string>
+  <string name="tv_consent_metadata_body">Con una clave gratuita de The Movie Database puedes ver pósters, sinopsis, reparto, calificaciones y filtros por género y año.\n\nCrea tu clave en la página de abajo desde el celular y escríbela aquí o agrégala después en Configuración.</string>
+  <string name="tv_consent_metadata_open">Abrir The Movie Database</string>
+  <string name="tv_consent_metadata_skip">Omitir por ahora</string>
+  <!-- Profiles -->
+  <string name="tv_profile_welcome">Te damos la bienvenida a M7A TV</string>
+  <string name="tv_profile_who">¿Quién está viendo?</string>
+  <string name="tv_profile_detail">Cada perfil guarda sus favoritos y su avance. Lo demás se comparte.</string>
+  <string name="tv_profile_add">Agregar perfil</string>
+  <string name="tv_profile_guest">Invitado</string>
+  <string name="tv_profile_guest_detail">No se guarda nada</string>
+  <string name="tv_profile_name">Nombre</string>
+  <string name="tv_profile_pick_avatar">Elige un avatar</string>
+  <string name="tv_profile_switch">Cambiar perfil</string>
+  <string name="tv_profile_save">Guardar</string>
+  <string name="tv_profile_cancel">Cancelar</string>
+  <!-- FEAT-039: renaming, re-facing and deleting a profile. Guest is never offered. -->
+  <string name="tv_profile_delete">Eliminar</string>
+  <string name="tv_profile_delete_title">¿Eliminar %1$s?</string>
+  <string name="tv_profile_delete_detail">Se eliminarán los favoritos, el avance y la configuración del perfil. No se puede deshacer. Las listas y los demás perfiles se conservan.</string>
+  <string name="tv_profile_delete_confirm">Eliminar definitivamente</string>
+  <string name="tv_profile_keep">Conservar</string>
+  <string name="tv_profile_manage_hint">Mantén presionado OK o pulsa Menú en un perfil para cambiar el nombre, editar el avatar o eliminarlo.</string>
+  <string name="tv_settings_profiles_manage">Administrar perfiles</string>
+  <string name="tv_settings_profiles_manage_detail">Cambia el nombre o el avatar, o elimina el perfil y sus datos.</string>
+  <string name="tv_settings_profiles_show">Mostrar</string>
+  <string name="tv_settings_profiles_hide">Ocultar</string>
+  <string name="tv_settings_profiles_edit">Editar</string>
+  <string name="tv_settings_profile">Quién está viendo</string>
+  <string name="tv_settings_profile_detail">Los favoritos y el avance pertenecen a este perfil. Al cambiarlo podrás elegir otro.</string>
+  <string name="tv_settings_profile_switch">Cambiar</string>
+  <string name="tv_placeholder">Aquí aparecerá el contenido de %1$s.</string>
+  <string name="tv_guide_none">Sin programación para este canal.</string>
+  <!-- The two guide failures a viewer can act on, and the reason they are worded as
+         statements about the provider rather than about the app: both used to render as a
+         blank line, which reads as Quiblo being broken and is the thing that got reported. -->
+  <string name="tv_guide_blocked">El proveedor no responde. La guía suele volver en menos de 15 minutos.</string>
+  <string name="tv_guide_none_from_provider">Tu proveedor no tiene programación para estos canales.</string>
+  <string name="tv_guide_on_now">Ahora</string>
+  <string name="tv_guide_time">%1$s – %2$s</string>
+  <string name="tv_no_channels">Sin canales. Agrega una lista en tu celular e impórtala aquí.</string>
+  <!-- Shown wherever a catalogue is empty because nothing has been configured at all. One
+         string for every such screen: "no playlist" is the same fact on Live as on Search,
+         and the answer to it is the same one press away. -->
+  <string name="tv_no_source">Agrega una lista en Configuración.</string>
+  <string name="tv_sources_title">Listas y cuentas</string>
+  <string name="tv_sources_add">Agregar lista o cuenta</string>
+  <string name="tv_sources_add_phone">Agregar desde el celular</string>
+  <string name="tv_sources_empty">Sin fuentes.</string>
+  <!-- Setting up from a phone (FEAT-044): the television's side, then the page the phone is given. -->
+  <string name="tv_setup_step_network">1. Conecta tu celular a la misma red de la tele.</string>
+  <string name="tv_setup_step_scan">2. Escanea el código con la cámara y abre el enlace.</string>
+  <string name="tv_setup_step_save">3. Llena el formulario y toca Guardar. La tele continuará automáticamente.</string>
+  <string name="tv_setup_private">Los datos van directo a esta tele. El código vence al salir de esta pantalla.</string>
+  <string name="tv_setup_page_blocked">Si no abre, permite al navegador acceder a Dispositivos cercanos (Android) o Red local (iPhone), o usa otro navegador.</string>
+  <string name="tv_setup_no_network">El celular no puede acceder a la tele. Conéctala a tu red o escribe los datos aquí.</string>
+  <string name="tv_setup_not_allowed">Sin permiso de red local el celular no puede conectarse. Escribe los datos aquí.</string>
+  <string name="tv_setup_type_instead">Prefiero escribir aquí</string>
+  <string name="tv_setup_code_description">Código QR para abrir en el celular</string>
+  <string name="tv_setup_page_title">Configura tu tele</string>
+  <string name="tv_setup_page_intro">Los datos se envían solo a la tele frente a ti.</string>
+  <string name="tv_setup_page_source_title">Tu lista o cuenta</string>
+  <string name="tv_setup_page_show_password">Mostrar contraseña</string>
+  <string name="tv_setup_page_key_title">Pósters y sinopsis (opcional)</string>
+  <string name="tv_setup_page_key_hint">Una clave gratuita de The Movie Database agrega pósters, sinopsis y calificaciones.</string>
+  <string name="tv_setup_page_key_link">Obtener clave</string>
+  <string name="tv_setup_page_key">Clave de The Movie Database</string>
+  <string name="tv_setup_page_save">Guardar</string>
+  <string name="tv_setup_page_sending">Enviando…</string>
+  <string name="tv_setup_page_saved">Listo. La tele está cargando los datos. Puedes cerrar esta página.</string>
+  <string name="tv_setup_page_incomplete">Ingresa la dirección. Completa usuario y contraseña o deja ambos en blanco.</string>
+  <string name="tv_setup_page_expired">Escanea el nuevo código de la tele.</string>
+  <string name="tv_setup_page_unreachable">La tele no respondió. Revisa que muestre el código y que ambos equipos estén en la misma red.</string>
+  <string name="tv_sources_working">Cargando…</string>
+  <string name="tv_sources_added">Se cargaron %1$d canales.</string>
+  <string name="tv_sources_failed">No se pudo cargar la fuente.</string>
+  <string name="tv_sources_kind_m3u">Lista M3U</string>
+  <string name="tv_sources_kind_xtream">Cuenta Xtream</string>
+  <string name="tv_sources_refresh">Actualizar</string>
+  <string name="tv_sources_delete">Quitar</string>
+  <!-- BUG-042: a source is edited in place, so its favourites and history stay. -->
+  <string name="tv_sources_edit">Editar</string>
+  <string name="tv_sources_edit_hint">Tus favoritos y tu avance se conservan. Si el proveedor rechaza el cambio, todo queda igual.</string>
+  <string name="tv_sources_password_keep">Contraseña (en blanco para conservarla)</string>
+  <string name="tv_sources_edit_save">Guardar y recargar</string>
+  <!-- BUG-043: which container live channels are asked for. -->
+  <string name="tv_sources_live_format">En vivo, el modo automático usa HLS si el proveedor lo permite. En caso contrario usa TS.</string>
+  <string name="tv_sources_live_format_auto">Automático</string>
+  <string name="tv_sources_live_format_hls">HLS</string>
+  <string name="tv_sources_live_format_ts">TS</string>
+  <string name="tv_sources_save">Guardar</string>
+  <string name="tv_sources_cancel">Cancelar</string>
+  <string name="tv_sources_name">Nombre (opcional)</string>
+  <string name="tv_sources_url">URL de lista o dirección del servidor Xtream</string>
+  <string name="tv_sources_username">Usuario (solo Xtream)</string>
+  <string name="tv_sources_password">Contraseña (solo Xtream)</string>
+  <string name="tv_sources_form_hint">Para M3U deja en blanco el usuario y la contraseña.</string>
+  <string name="tv_no_content">Aún no hay contenido.</string>
+  <string name="tv_catalogue_unreadable">No se pudo leer el catálogo.</string>
+  <string name="tv_retry">Reintentar</string>
+  <!-- Recently Added. The empty message says which of the two reasons it is, because only one
+         of them is anything the viewer can act on: an Xtream panel supplies a date per title and
+         an M3U playlist supplies none at all, and "nothing here" would read as a fault in both
+         cases. -->
+  <string name="tv_row_recently_added">Recién agregados</string>
+  <string name="tv_row_latest_in_playlist">Novedades de tu lista</string>
+  <string name="tv_recently_added_none">Sin novedades en los últimos 30 días.</string>
+  <string name="tv_no_films_or_series">Esta lista no incluye películas ni series.</string>
+  <string name="tv_kind_movie">Película</string>
+  <string name="tv_kind_series">Series</string>
+  <!-- The other three For You rows. None is drawn at all when it is empty, so none has an
+         empty message: a row that cannot say anything says nothing. -->
+  <string name="tv_row_now_popular">Tendencias</string>
+  <string name="tv_row_popular_movies">Películas populares</string>
+  <string name="tv_row_popular_series">Series populares</string>
+  <string name="tv_row_you_may_like">Te puede gustar</string>
+  <string name="tv_because_you_watched">Porque viste %1$s</string>
+  <!-- A popular title this provider does not carry. The badge is on the poster; the sentence
+         appears under it when the tile is pressed, in the line every tile of that row reserves. -->
+  <string name="tv_unavailable">No disponible</string>
+  <string name="tv_not_available_yet">Aún no disponible</string>
+  <string name="tv_sources_incomplete">Ingresa la dirección. Completa usuario y contraseña o deja ambos en blanco.</string>
+  <!-- Search -->
+  <string name="tv_search_field">Buscar</string>
+  <string name="tv_search_prompt">Busca canales, películas y series a la vez.</string>
+  <string name="tv_search_empty">Sin coincidencias.</string>
+  <string name="tv_search_suggestions">Quizá quisiste decir</string>
+  <string name="tv_search_clear">Limpiar</string>
+  <string name="tv_search_advanced">Avanzado</string>
+  <!-- One switch for hidden categories and hidden writing systems, because from the viewer's
+         side those are one question: look in the parts I usually do not want to see. -->
+  <string name="tv_search_include_hidden">Incluir ocultos</string>
+  <!-- The other switch: whether an advanced search looks at television channels as well as at
+         films and series. Off by default because a genre filter means nothing to a channel. -->
+  <string name="tv_search_include_live">Incluir TV</string>
+  <!-- Row headings come from feature:browse now, so both apps say the same words. -->
+  <string name="tv_search_genres_coverage">El %1$d%% del catálogo tiene género. Explora para completar el resto.</string>
+  <string name="tv_search_genres_empty">Explora películas o series para filtrar por género.</string>
+  <string name="tv_search_genres_loading">Leyendo géneros…</string>
+  <string name="tv_search_genres_disabled">Agrega una clave de The Movie Database en Configuración para filtrar por género.</string>
+  <!-- Settings -->
+  <string name="tv_settings_sources">Listas</string>
+  <string name="tv_settings_sources_label">Listas y cuentas</string>
+  <string name="tv_settings_sources_detail">Agrega, actualiza o quita fuentes.</string>
+  <string name="tv_settings_sources_manage">Administrar</string>
+  <!-- Quiblo Remote, the phone app: its row in the settings and the screen behind it. -->
+  <string name="tv_settings_remote">Control remoto</string>
+  <string name="tv_remote_app">M7A Remote</string>
+  <string name="tv_remote_app_detail">Usa tu Android como control y teclado en cualquier idioma por Bluetooth, sin Wi-Fi.</string>
+  <string name="tv_remote_open">Abrir</string>
+  <string name="tv_remote_step_install">1. Instala M7A Remote en tu Android. Escanea el código para abrir la página.</string>
+  <string name="tv_remote_step_find">2. Abre la app cerca de la tele y toca este equipo cuando aparezca.</string>
+  <string name="tv_remote_step_number">3. Si el número coincide en ambas pantallas, acepta en las dos.</string>
+  <string name="tv_remote_private">Solo los celulares autorizados pueden controlar la app. Después se conectan automáticamente.</string>
+  <string name="tv_remote_starting">Preparando Bluetooth…</string>
+  <string name="tv_remote_ask">Pulsa Permitir y autoriza Dispositivos cercanos para que el celular encuentre la tele.</string>
+  <string name="tv_remote_ask_detail">Si no aparece la solicitud, permite Dispositivos cercanos para M7A TV en la configuración de la tele.</string>
+  <string name="tv_remote_allow">Permitir</string>
+  <string name="tv_remote_off">Activa Bluetooth en la configuración de la tele para continuar automáticamente.</string>
+  <string name="tv_remote_none">Esta tele no tiene Bluetooth detectable.</string>
+  <string name="tv_remote_question">%1$s solicita controlar la app. ¿Muestra este número?</string>
+  <string name="tv_remote_question_detail">Rechaza si no tienes el celular o el número es distinto.</string>
+  <string name="tv_remote_yes">Sí, coincide</string>
+  <string name="tv_remote_no">No</string>
+  <string name="tv_remote_is_on">Control conectado.</string>
+  <string name="tv_remote_is_away">Sin conexión.</string>
+  <string name="tv_remote_forget">Olvidar</string>
+  <string name="tv_settings_playback">Reproducción</string>
+  <string name="tv_settings_artwork">Imágenes</string>
+  <string name="tv_settings_seek_interval">Intervalo de avance y retroceso</string>
+  <string name="tv_settings_auto_next">Iniciar el siguiente episodio después de</string>
+  <string name="tv_settings_auto_next_detail">Al terminar se ofrece el siguiente episodio. Desactivado espera tu elección.</string>
+  <string name="tv_settings_buffer">Búfer</string>
+  <string name="tv_settings_buffer_low">Bajo</string>
+  <string name="tv_settings_buffer_balanced">Equilibrado</string>
+  <string name="tv_settings_buffer_high">Alto</string>
+  <string name="tv_settings_bitrate">Calidad máxima</string>
+  <string name="tv_settings_channel_logos">Completar logos de canales</string>
+  <string name="tv_settings_channel_logos_detail">Busca los logos que faltan en tu lista. Desactivado de forma predeterminada.</string>
+  <string name="tv_settings_seconds">%1$d s</string>
+  <string name="tv_settings_mbps">%1$d Mbps</string>
+  <string name="tv_settings_unlimited">Sin límite</string>
+  <string name="tv_settings_on">Activado</string>
+  <string name="tv_settings_off">Desactivado</string>
+  <string name="tv_settings_scripts">Sistemas de escritura</string>
+  <string name="tv_settings_scripts_description">Oculta títulos según su escritura. Tus favoritos siempre se muestran. Todo es visible hasta que elijas qué ocultar.</string>
+  <string name="tv_settings_scripts_show_all">Volver a mostrar todo</string>
+  <string name="tv_settings_scripts_show_all_action">Mostrar todo</string>
+  <string name="tv_settings_scripts_hidden_count">Ocultos: %1$d</string>
+  <string name="tv_settings_script_latin">Latino</string>
+  <string name="tv_settings_script_arabic">Árabe</string>
+  <string name="tv_settings_script_hebrew">Hebreo</string>
+  <string name="tv_settings_script_cyrillic">Cirílico</string>
+  <string name="tv_settings_script_greek">Griego</string>
+  <string name="tv_settings_script_han">Chino</string>
+  <string name="tv_settings_script_kana">Japonés</string>
+  <string name="tv_settings_script_hangul">Coreano</string>
+  <string name="tv_settings_script_devanagari">Devanagari</string>
+  <string name="tv_settings_script_thai">Tailandés</string>
+  <string name="tv_settings_ambient">Luz ambiental</string>
+  <string name="tv_settings_ambient_detail">Activada. Ilumina las franjas negras con los colores de la imagen.</string>
+  <string name="tv_settings_match_frame_rate">Ajustar frecuencia de cuadros</string>
+  <string name="tv_settings_match_frame_rate_detail">Activado. Sincroniza la pantalla con la película para lograr movimiento fluido. La pantalla puede oscurecerse brevemente.</string>
+  <string name="tv_settings_search">Buscar</string>
+  <string name="tv_settings_search_live">Canales en vivo en búsqueda avanzada</string>
+  <string name="tv_settings_search_live_detail">Desactivado. Los canales en vivo no tienen género. El filtro solo busca coincidencias en el nombre.</string>
+  <string name="tv_settings_merge_titles">Agrupar títulos repetidos</string>
+  <string name="tv_settings_merge_titles_detail">Muestra una sola vez cada película. Elige entre las calidades disponibles en su ficha.</string>
+  <string name="tv_settings_merge_categories">Cuadrícula única</string>
+  <string name="tv_settings_merge_categories_detail">Si una película aparece en varias categorías, activa esta opción para ver todo en una sola cuadrícula.</string>
+  <string name="tv_settings_section_profile">Perfil</string>
+  <string name="tv_settings_section_app">Aplicación</string>
+  <string name="tv_settings_tabs">Pestañas</string>
+  <string name="tv_settings_tabs_detail">Elige las secciones de la barra superior para tu perfil. Conserva al menos una.</string>
+  <string name="tv_settings_metadata">Datos de películas</string>
+  <!-- FEAT-035: the last playback failures, and whose side each was on. Memory only. -->
+  <string name="tv_settings_playback_log">Registro de reproducción</string>
+  <string name="tv_settings_playback_log_detail">Últimas 20 fallas y su posible origen. El registro queda en memoria, se borra al cerrar la app y no se envía a nadie.</string>
+  <string name="tv_settings_playback_log_empty">Sin fallas desde que abriste M7A TV.</string>
+  <string name="tv_settings_updates">Actualizaciones</string>
+  <string name="tv_settings_update_on_launch">Buscar al iniciar</string>
+  <string name="tv_settings_update_on_launch_detail">Al activar esta opción, M7A TV consulta las versiones publicadas cada vez que abres la app. Si la desactivas, no hace consultas automáticas.</string>
+  <string name="tv_update_available_title">Nueva versión disponible</string>
+  <string name="tv_update_available_body">Ya está disponible M7A TV %1$s. Tienes la versión %2$s.</string>
+  <string name="tv_update_now">Actualizar ahora</string>
+  <string name="tv_update_later">Después</string>
+  <string name="tv_settings_categories">Categorías</string>
+  <string name="tv_settings_category_kind">Editar categorías de</string>
+  <string name="tv_settings_category_whose">Ocultar, renombrar y ordenar solo afecta a tu perfil.</string>
+  <string name="tv_settings_category_summary">%1$d categorías, %2$d ocultas</string>
+  <string name="tv_settings_category_enter">Presiona para editar</string>
+  <string name="tv_settings_category_leave">Presiona Atrás para salir</string>
+  <string name="tv_settings_category_empty">Esta fuente no tiene categorías</string>
+  <string name="tv_settings_rename_field">Nuevo nombre</string>
+  <string name="tv_settings_apply">Aplicar</string>
+  <string name="tv_settings_hide">Ocultar</string>
+  <string name="tv_settings_move_up">Subir</string>
+  <string name="tv_settings_move_down">Bajar</string>
+  <string name="tv_settings_show">Mostrar</string>
+  <string name="tv_settings_tmdb">Datos de películas y series</string>
+  <string name="tv_settings_tmdb_detail">Opcional. Agrega sinopsis, reparto y calificaciones de The Movie Database.</string>
+  <string name="tv_settings_tmdb_field">Clave de API</string>
+  <string name="tv_settings_tmdb_checking">Verificando…</string>
+  <string name="tv_settings_tmdb_accepted">Clave aceptada.</string>
+  <string name="tv_settings_tmdb_rejected">Clave rechazada.</string>
+  <string name="tv_settings_tmdb_cleared">Clave eliminada.</string>
+  <string name="tv_settings_scan">Completar datos de películas y series</string>
+  <string name="tv_settings_scan_detail">Consulta todo tu catálogo para agregar géneros y calificaciones. Puede tardar si la lista es grande. Puedes salir y reanudar después.</string>
+  <string name="tv_settings_cached_titles">Títulos consultados: %1$d.</string>
+  <string name="tv_settings_scan_start">Iniciar</string>
+  <string name="tv_settings_scan_stop">Detener</string>
+  <string name="tv_settings_scan_preparing">Preparando la consulta…</string>
+  <string name="tv_settings_scan_progress">%1$d de %2$d consultados · %3$d encontrados</string>
+  <string name="tv_settings_scan_finished">Listo. %1$d títulos con datos, %2$d sin resultados.</string>
+  <string name="tv_settings_scan_cancelled">Pausado. Se guardaron %1$d títulos. Puedes reanudar aquí.</string>
+  <string name="tv_settings_scan_rate_limited">The Movie Database limitó las consultas. Se guardaron %1$d títulos. Intenta más tarde.</string>
+  <string name="tv_settings_scan_key_rejected">The Movie Database rechazó la clave. Se guardaron %1$d títulos. Revisa la clave.</string>
+  <string name="tv_settings_scan_unavailable">Sin conexión con The Movie Database. Se guardaron %1$d títulos. Revisa tu conexión.</string>
+  <string name="tv_settings_save">Guardar</string>
+  <string name="tv_settings_clear">Limpiar</string>
+  <string name="tv_settings_tmdb_open">Obtener clave</string>
+  <string name="tv_settings_backup">Respaldo</string>
+  <string name="tv_settings_backup_label">Tu configuración</string>
+  <string name="tv_settings_backup_detail">El archivo no incluye contraseñas. Deberás ingresarlas después de importar.</string>
+  <string name="tv_settings_export">Exportar</string>
+  <string name="tv_settings_import">Importar</string>
+  <string name="tv_settings_backup_working">Procesando…</string>
+  <string name="tv_settings_backup_exported">Se exportaron %1$d bytes.</string>
+  <string name="tv_settings_backup_imported">Se restauraron %1$d fuentes y %2$d favoritos.</string>
+  <string name="tv_settings_backup_rejected">El respaldo usa un formato más reciente (%1$d). Esta versión admite %2$d. Actualiza la app y reintenta.</string>
+  <string name="tv_settings_backup_failed">No se pudo leer el archivo.</string>
+  <!-- Service attribution. TMDB's terms require this sentence wherever their data appears. -->
+  <string name="tv_settings_tmdb_attribution">Este producto usa la API de TMDB, pero TMDB no lo avala ni lo certifica.</string>
+  <string name="tv_settings_channel_logos_attribution">Datos de canales de iptv-org.</string>
+  <!-- About and licences (AC-LEGAL-03) -->
+  <string name="tv_settings_about">Acerca de</string>
+  <string name="tv_settings_version_label">M7A TV para televisión · Basado en Quiblo</string>
+  <string name="tv_settings_version_detail">Versión %1$s</string>
+  <!-- Check for updates. A television has no store to update this app from, so the app has to
+         be able to say when it is out of date. Every state gets its own line: a row that goes
+         quiet on failure cannot be told apart from a row whose button is broken. -->
+  <string name="tv_settings_update_label">Actualizaciones</string>
+  <string name="tv_settings_update_check">Buscar ahora</string>
+  <string name="tv_settings_update_download">Descargar</string>
+  <string name="tv_settings_update_install">Instalar</string>
+  <string name="tv_settings_update_idle">Presiona para consultar las versiones publicadas.</string>
+  <string name="tv_settings_update_checking">Buscando actualizaciones…</string>
+  <string name="tv_settings_update_current">Tienes la versión más reciente.</string>
+  <string name="tv_settings_update_available">Ya está disponible %1$s.</string>
+  <string name="tv_settings_update_downloading">Descargando %1$s…</string>
+  <string name="tv_settings_update_ready">Se verificó la descarga de %1$s y se guardó como %2$s.</string>
+  <string name="tv_settings_update_offline">La tele no tiene conexión.</string>
+  <string name="tv_settings_update_unreachable">No se pudo consultar la página de versiones.</string>
+  <string name="tv_settings_update_no_asset">Esta versión no incluye una app para TV.</string>
+  <string name="tv_settings_update_malformed">No se pudo leer esta versión.</string>
+  <string name="tv_settings_update_checksum">Se eliminó la descarga porque su suma de verificación no coincide. No se instaló nada.</string>
+  <string name="tv_settings_update_no_checksum">No se publicó la suma de verificación. No se descargó nada.</string>
+  <string name="tv_settings_update_installer_refused">La tele no pudo abrir el instalador. Instala la descarga con un administrador de archivos.</string>
+  <string name="tv_settings_licenses_label">Licencias de código abierto</string>
+  <string name="tv_settings_licenses_detail">M7A TV se basa en Quiblo de The Quiblo Authors. Es software libre bajo GNU GPL v3.0 o posterior. Incluye estos componentes de terceros.</string>
+  <string name="tv_settings_licenses_show">Mostrar</string>
+  <string name="tv_settings_licenses_hide">Ocultar</string>
+  <!-- Categories -->
+  <string name="tv_category_all">Todos los canales</string>
+  <string name="tv_category_ungrouped">Sin grupo</string>
+  <string name="tv_continue_watching">Seguir viendo</string>
+  <!-- Detail screens -->
+  <string name="tv_detail_loading">Cargando…</string>
+  <string name="tv_detail_unavailable">Este título ya no está disponible en esta fuente.</string>
+  <string name="tv_detail_play">Reproducir</string>
+  <string name="tv_detail_resume">Continuar</string>
+  <string name="tv_detail_from_start">Desde el inicio</string>
+  <string name="tv_detail_favourite">Agregar a favoritos</string>
+  <string name="tv_detail_unfavourite">Quitar de favoritos</string>
+  <string name="tv_detail_remove_history">Quitar del historial</string>
+  <!-- Two buttons rather than five stars. Pressing the lit one again takes the answer back. -->
+  <string name="tv_detail_liked">Te gusta</string>
+  <string name="tv_detail_like">Me gusta</string>
+  <string name="tv_detail_disliked">No me interesa</string>
+  <string name="tv_detail_dislike">¿No te interesa?</string>
+  <string name="tv_continue_remove_confirm">¿Quitar? Presiona de nuevo</string>
+  <string name="tv_detail_refresh">Actualizar información</string>
+  <!-- The heading over the chips that swap between a provider's copies of one title. -->
+  <string name="tv_detail_versions">También disponible como</string>
+  <string name="tv_hero_refresh">Ver otros destacados</string>
+  <string name="tv_search_filter_genres">Géneros</string>
+  <string name="tv_search_filter_years">Años</string>
+  <!-- A filter chip naming what it is filtering by: "Years · 2019". -->
+  <string name="tv_search_filter_chosen">%1$s · %2$s</string>
+  <string name="tv_series_all_episodes">Todos los episodios</string>
+  <string name="tv_series_merge_seasons">Agrupar temporadas</string>
+  <string name="tv_series_newest_first">Más recientes primero</string>
+  <string name="tv_detail_refresh_working">Consultando…</string>
+  <string name="tv_detail_refresh_updated">Información actualizada.</string>
+  <string name="tv_detail_refresh_no_match">No hay información de este título.</string>
+  <string name="tv_detail_refresh_rate_limited">El servicio limitó las consultas. No hubo cambios.</string>
+  <string name="tv_detail_refresh_key_rejected">Clave rechazada. No hubo cambios.</string>
+  <string name="tv_detail_refresh_unavailable">Servicio sin conexión. No hubo cambios.</string>
+  <!-- Series -->
+  <string name="tv_series_unavailable">No se pudo cargar la serie.</string>
+  <string name="tv_series_no_episodes">Esta serie no tiene episodios.</string>
+  <string name="tv_series_season">Temporada %1$d</string>
+  <string name="tv_series_episode_number">T%1$d E%2$d</string>
+  <string name="tv_series_resume">Continuar desde la temporada %1$d, episodio %2$d</string>
+  <string name="tv_player_live">EN VIVO</string>
+  <string name="tv_player_hint_zap">▲ Cambiar de canal</string>
+  <string name="tv_player_audio">Audio</string>
+  <string name="tv_player_subtitles">Subtítulos</string>
+  <string name="tv_player_info">Datos de reproducción</string>
+  <string name="tv_player_subtitles_off">Desactivado</string>
+  <!-- The next-episode banner. The count is redrawn every second, so it is its own string. -->
+  <string name="tv_player_next_episode_in">Siguiente episodio en %1$d</string>
+  <string name="tv_player_next_episode_ready">Siguiente episodio</string>
+  <string name="tv_player_next_episode_play">Reproducir ahora</string>
+  <string name="tv_player_next_episode_stop">Detener</string>
+  <!--
+      Spoken, not shown, except where a control has no label of its own: every button in the
+      player is a circle with an icon in it, and an icon says nothing to TalkBack.
+    -->
+  <string name="tv_a11y_buffering">Búfer</string>
+  <string name="tv_a11y_play">Reproducir</string>
+  <string name="tv_a11y_pause">Pausar</string>
+  <string name="tv_a11y_rewind">Retroceder %1$d segundos</string>
+  <string name="tv_a11y_forward">Avanzar %1$d segundos</string>
+  <string name="tv_a11y_next_episode">Siguiente episodio</string>
+  <string name="tv_a11y_previous_episode">Episodio anterior</string>
+  <string name="tv_a11y_tracks">Audio y subtítulos</string>
+  <string name="tv_a11y_aspect">Ajuste de imagen: %1$s</string>
+  <!-- The bar is four pixels of white and takes focus, so this is the only thing that names
+         it — to a viewer using TalkBack, and to the test that checks the remote can reach it. -->
+  <string name="tv_a11y_timeline">Barra de progreso. Usa izquierda o derecha y espera.</string>
+  <plurals name="tv_series_seasons">
+    <item quantity="one">%1$d temporada</item>
+    <item quantity="other">%1$d temporadas</item>
+  </plurals>
+</resources>

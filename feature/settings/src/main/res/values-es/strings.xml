@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_settings_title">Configuración</string>
+  <string name="feature_settings_empty">Exportación, importación, apariencia y licencias.</string>
+  <!-- This phone as a television's Bluetooth remote: FEAT-046 -->
+  <string name="settings_remote_title">Celular como control</string>
+  <string name="settings_remote_summary">Usa el celular como control y teclado Bluetooth en Samsung, Android TV y otras teles compatibles. Si tu LG no admite teclados Bluetooth, prueba M7A Remote.</string>
+  <string name="settings_remote_open">Abrir control</string>
+  <!-- Backup: AC-DATA-01 to 04 -->
+  <string name="settings_backup_title">Respaldo</string>
+  <string name="settings_backup_summary">Guarda o restaura tus fuentes y favoritos desde un archivo. Las contraseñas no se guardan. Vuelve a ingresarlas después de importar.</string>
+  <string name="settings_backup_export">Exportar</string>
+  <string name="settings_backup_import">Importar</string>
+  <string name="settings_backup_default_filename">m7a-respaldo.json</string>
+  <string name="settings_backup_working">Procesando…</string>
+  <string name="settings_backup_exported">Respaldo guardado.</string>
+  <string name="settings_backup_failed">El archivo no es un respaldo compatible con M7A TV.</string>
+  <string name="settings_backup_rejected">El respaldo usa un formato más reciente (%1$d). Esta versión admite %2$d. Actualiza la app y reintenta.</string>
+  <string name="settings_backup_dismiss">Aceptar</string>
+  <plurals name="settings_backup_sources_restored">
+    <item quantity="one">%d fuente restaurada.</item>
+    <item quantity="other">%d fuentes restauradas.</item>
+  </plurals>
+  <plurals name="settings_backup_favorites_restored">
+    <item quantity="one">%d favorito restaurado.</item>
+    <item quantity="other">%d favoritos restaurados.</item>
+  </plurals>
+  <string name="settings_backup_credentials_needed">Vuelve a iniciar sesión en %1$s</string>
+  <string name="settings_backup_nothing_restored">Todo el contenido del respaldo ya está configurado.</string>
+  <!-- Licences: AC-LEGAL-03 -->
+  <string name="settings_licenses_title">Licencias de código abierto</string>
+  <string name="settings_licenses_summary">M7A TV se basa en Quiblo de The Quiblo Authors. Es software libre bajo GNU GPL v3.0 o posterior. Incluye estos componentes de terceros.</string>
+  <string name="settings_licenses_show">Mostrar licencias</string>
+  <string name="settings_licenses_hide">Ocultar licencias</string>
+  <string name="settings_playback_title">Reproducción</string>
+  <string name="settings_playback_skip">Intervalo de salto</string>
+  <string name="settings_playback_skip_summary">Cuánto avanzas o retrocedes con cada toque.</string>
+  <string name="settings_seconds">%1$d s</string>
+  <string name="settings_playback_buffer">Búfer</string>
+  <string name="settings_playback_buffer_summary">Un búfer mayor ayuda con conexiones inestables, pero tarda más en iniciar. Se aplica a la siguiente reproducción.</string>
+  <string name="settings_buffer_low">Baja latencia</string>
+  <string name="settings_buffer_balanced">Equilibrado</string>
+  <string name="settings_buffer_high">Estable</string>
+  <string name="settings_playback_bitrate">Calidad máxima</string>
+  <string name="settings_playback_bitrate_summary">Limita la tasa de bits cuando hay varias calidades. No afecta señales con una sola calidad.</string>
+  <string name="settings_bitrate_unlimited">Sin límite</string>
+  <string name="settings_bitrate_8">8 Mbps</string>
+  <string name="settings_bitrate_4">4 Mbps</string>
+  <string name="settings_bitrate_2">2 Mbps</string>
+  <string name="settings_metadata_title">Datos de películas</string>
+  <string name="settings_metadata_summary">Muestra sinopsis, géneros, calificaciones, clasificación, dirección y reparto con tu cuenta de The Movie Database. Desactivado por defecto. La app no incluye clave ni consulta el servicio hasta que agregues una.</string>
+  <string name="settings_metadata_key">Clave de API o token de lectura de TMDB</string>
+  <string name="settings_metadata_save">Guardar y verificar</string>
+  <string name="settings_metadata_clear">Desactivar</string>
+  <string name="settings_metadata_get_key">Obtener clave</string>
+  <string name="settings_metadata_checking">Verificando clave…</string>
+  <string name="settings_metadata_accepted">Clave aceptada. Datos de películas activados.</string>
+  <string name="settings_metadata_rejected">The Movie Database rechazó la clave. No se guardó nada.</string>
+  <string name="settings_metadata_cleared">Se desactivó el servicio y se eliminó la clave.</string>
+  <string name="settings_metadata_on">Datos de películas activados.</string>
+  <string name="settings_metadata_off">Desactivado. No se consulta The Movie Database.</string>
+  <string name="settings_metadata_attribution">Este producto usa la API de TMDB, pero TMDB no lo avala ni lo certifica.</string>
+  <string name="settings_metadata_scan_title">Completar datos de películas y series</string>
+  <string name="settings_metadata_scan_summary">Consulta tu catálogo para completar géneros y calificaciones. Las listas grandes pueden tardar. Puedes salir y reanudar después.</string>
+  <string name="settings_metadata_cached">Títulos consultados: %1$d.</string>
+  <string name="settings_metadata_scan_start">Iniciar</string>
+  <string name="settings_metadata_scan_stop">Detener</string>
+  <string name="settings_metadata_scan_dismiss">Descartar</string>
+  <string name="settings_metadata_scan_preparing">Preparando la consulta…</string>
+  <string name="settings_metadata_scan_progress">%1$d de %2$d consultados · %3$d encontrados</string>
+  <string name="settings_metadata_scan_finished">Listo. %1$d títulos con datos, %2$d sin resultados.</string>
+  <string name="settings_metadata_scan_cancelled">Pausado. Se guardaron %1$d títulos. Puedes reanudar aquí.</string>
+  <string name="settings_metadata_scan_rate_limited">The Movie Database limitó las consultas. Se guardaron %1$d títulos. Intenta más tarde.</string>
+  <string name="settings_metadata_scan_key_rejected">The Movie Database rechazó la clave. Se guardaron %1$d títulos. Revisa la clave.</string>
+  <string name="settings_metadata_scan_unavailable">No se pudo contactar a The Movie Database. Se conservaron %1$d títulos. Revisa tu conexión y reintenta.</string>
+  <string name="settings_merge_titles_title">Agrupar títulos repetidos</string>
+  <string name="settings_merge_titles_summary">Agrupa las versiones SD, HD, 4K o subtituladas en una ficha por película. Desactiva la opción para ver todas las versiones por separado.</string>
+  <string name="settings_merge_categories_title">Cuadrícula única</string>
+  <string name="settings_merge_categories_summary">Si una película aparece en varias categorías, activa esta opción para ver todo en una sola cuadrícula.</string>
+  <string name="settings_section_profile">Perfil</string>
+  <string name="settings_section_app">Aplicación</string>
+  <string name="settings_tabs_title">Pestañas</string>
+  <string name="settings_tabs_summary">Elige las secciones de la barra de navegación. Deja al menos una activa.</string>
+  <string name="settings_tab_live">TV en vivo</string>
+  <string name="settings_tab_movies">Películas</string>
+  <string name="settings_tab_series">Series</string>
+  <string name="settings_tab_favourites">Favoritos</string>
+  <string name="settings_updates_title">Buscar actualizaciones al iniciar</string>
+  <string name="settings_updates_summary">Al abrir M7A TV se consultan las versiones publicadas y se ofrecen actualizaciones disponibles. Si desactivas la opción, no se hacen consultas automáticas.</string>
+  <string name="settings_update_available_title">Nueva versión disponible</string>
+  <string name="settings_update_available_body">Ya está disponible M7A TV %1$s. Tienes la versión %2$s.</string>
+  <string name="settings_update_now">Actualizar ahora</string>
+  <string name="settings_update_later">Después</string>
+  <string name="settings_categories_title">Categorías</string>
+  <string name="settings_categories_summary">Oculta categorías o cambia sus nombres solo en tu perfil. Los cambios se guardan en el dispositivo. No se elimina contenido ni se envían datos al proveedor.</string>
+  <string name="settings_categories_live">TV en vivo</string>
+  <string name="settings_categories_movies">Películas</string>
+  <string name="settings_categories_series">Series</string>
+  <string name="settings_categories_empty">Aún no hay categorías en esta sección.</string>
+  <string name="settings_categories_count">%1$d elementos</string>
+  <string name="settings_categories_renamed_from">Nombre del proveedor: %1$s</string>
+  <string name="settings_categories_rename">Cambiar nombre</string>
+  <string name="settings_categories_move_up">Subir</string>
+  <string name="settings_categories_move_down">Bajar</string>
+  <string name="settings_categories_new_name">Nombre</string>
+  <string name="settings_categories_rename_hint">Tu proveedor usa «%1$s». El cambio solo será visible para ti.</string>
+  <string name="settings_categories_save">Guardar</string>
+  <string name="settings_categories_reset">Usar nombre del proveedor</string>
+  <string name="settings_categories_cancel">Cancelar</string>
+  <string name="settings_scripts_title">Sistemas de escritura</string>
+  <string name="settings_scripts_summary">Oculta títulos según su escritura. Tus favoritos siempre se muestran. Todo es visible hasta que elijas qué ocultar.</string>
+  <string name="settings_scripts_hidden_count">Ocultos: %1$d</string>
+  <string name="settings_scripts_show_all">Volver a mostrar todo</string>
+  <string name="settings_script_latin">Latino</string>
+  <string name="settings_script_arabic">Árabe</string>
+  <string name="settings_script_hebrew">Hebreo</string>
+  <string name="settings_script_cyrillic">Cirílico</string>
+  <string name="settings_script_greek">Griego</string>
+  <string name="settings_script_han">Chino</string>
+  <string name="settings_script_kana">Japonés</string>
+  <string name="settings_script_hangul">Coreano</string>
+  <string name="settings_script_devanagari">Devanagari</string>
+  <string name="settings_script_thai">Tailandés</string>
+  <string name="settings_appearance_title">Tema</string>
+  <string name="settings_appearance_summary">Usa el tema de tu equipo o elige uno fijo.</string>
+  <string name="settings_theme_system">Usar tema del sistema</string>
+  <string name="settings_theme_light">Claro</string>
+  <string name="settings_theme_dark">Oscuro</string>
+  <string name="settings_appearance_dynamic">Combinar con mi fondo de pantalla</string>
+  <string name="settings_appearance_dynamic_summary">Android 12 o posterior. Desactiva para conservar los colores de la app.</string>
+  <string name="settings_channel_logos_title">Logos de canales</string>
+  <string name="settings_channel_logos_summary">Usa el catálogo comunitario de iptv-org para completar los logos que faltan en tu lista.</string>
+  <string name="settings_channel_logos_on">Activado. Se descarga un catálogo de unos megabytes y se actualiza cada dos semanas aproximadamente. Se da prioridad a los logos de tu lista.</string>
+  <string name="settings_channel_logos_off">Desactivado. No se descarga nada ni se consulta iptv-org.</string>
+  <string name="settings_channel_logos_attribution">Datos de canales de iptv-org.</string>
+  <string name="settings_profile_title">Quién está viendo</string>
+  <string name="settings_profile_none">Sin perfil seleccionado</string>
+  <string name="settings_profile_summary">Cada perfil guarda favoritos y avance. Las listas y la configuración se comparten.</string>
+  <string name="settings_profile_guest">Invitado. Los favoritos y el avance se borran al cerrar la sesión.</string>
+  <string name="settings_profile_switch">Cambiar perfil</string>
+  <!-- FEAT-039: renaming, re-facing and deleting the profiles there are. Guest is never listed. -->
+  <string name="settings_profiles_manage">Administrar perfiles</string>
+  <string name="settings_profiles_manage_title">Perfiles</string>
+  <string name="settings_profiles_manage_row">Cambiar nombre, avatar o eliminar</string>
+  <string name="settings_profiles_done">Listo</string>
+  <string name="settings_profiles_edit_title">Editar perfil</string>
+  <string name="settings_profiles_name">Nombre</string>
+  <string name="settings_profiles_face">Elige un avatar</string>
+  <!-- What TalkBack says for one of the faces on offer: "Face 3 of 12". -->
+  <string name="settings_profiles_face_label">Avatar %1$d de %2$d</string>
+  <string name="settings_profiles_save">Guardar</string>
+  <string name="settings_profiles_cancel">Cancelar</string>
+  <string name="settings_profiles_delete">Eliminar este perfil</string>
+  <string name="settings_profiles_delete_title">¿Eliminar %1$s?</string>
+  <string name="settings_profiles_delete_detail">Se eliminarán los favoritos, el avance y la configuración del perfil. No se puede deshacer. Las listas y los demás perfiles se conservan.</string>
+  <string name="settings_profiles_delete_confirm">Eliminar</string>
+  <string name="settings_profiles_keep">Conservar</string>
+  <!-- FEAT-035: the last playback failures, and what was found. Memory only. -->
+  <string name="settings_playback_log_title">Registro de reproducción</string>
+  <string name="settings_playback_log_summary">Últimas 20 fallas y su posible origen. Solo se guardan en memoria, se borran al cerrar la app y no se envían a nadie.</string>
+  <string name="settings_playback_log_empty">Sin fallas desde que abriste M7A TV.</string>
+  <string name="settings_playback_log_copy">Copiar todos los detalles</string>
+</resources>

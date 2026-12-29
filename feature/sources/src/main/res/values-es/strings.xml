@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="feature_sources_title">Fuentes</string>
+  <string name="feature_sources_empty">Agrega una lista M3U para empezar.</string>
+  <string name="sources_add">Agregar lista</string>
+  <string name="sources_add_title">Agregar fuente</string>
+  <string name="sources_tab_m3u">Lista M3U</string>
+  <string name="sources_tab_xtream">Xtream</string>
+  <string name="sources_xtream_url_label">Dirección del servidor</string>
+  <string name="sources_xtream_user_label">Usuario</string>
+  <string name="sources_xtream_pass_label">Contraseña</string>
+  <string name="sources_xtream_hint">Tus datos de acceso se guardan cifrados en este dispositivo.</string>
+  <string name="sources_name_label">Nombre (opcional)</string>
+  <string name="sources_url_label">URL de la lista</string>
+  <string name="sources_pick_file">Elegir un archivo</string>
+  <string name="sources_confirm">Agregar</string>
+  <string name="sources_cancel">Cancelar</string>
+  <string name="sources_delete">Eliminar</string>
+  <!-- BUG-042: a source is edited in place, so its favourites and history stay. -->
+  <string name="sources_edit">Editar</string>
+  <string name="sources_edit_title">Editar fuente</string>
+  <string name="sources_edit_save">Guardar y recargar</string>
+  <string name="sources_password_keep">Deja en blanco para conservar la contraseña</string>
+  <string name="sources_edit_keeps">Tus favoritos y tu avance se conservan. Si el proveedor rechaza el cambio, todo queda igual.</string>
+  <!-- BUG-043: which container live channels are asked for. -->
+  <string name="sources_live_format">Canales en vivo</string>
+  <string name="sources_live_format_auto">Automático</string>
+  <string name="sources_live_format_hls">HLS</string>
+  <string name="sources_live_format_ts">TS</string>
+  <string name="sources_live_format_detail">El modo automático usa HLS si está disponible y TS en caso contrario. Cámbialo solo si falla la señal y tu proveedor lo recomienda.</string>
+  <string name="sources_refresh">Actualizar</string>
+  <string name="sources_never_loaded">Pendiente de carga</string>
+  <string name="sources_working">Cargando…</string>
+  <plurals name="sources_channel_count">
+    <item quantity="one">%d canal</item>
+    <item quantity="other">%d canales</item>
+  </plurals>
+  <plurals name="sources_skipped_count">
+    <item quantity="one">Se omitió %d entrada ilegible.</item>
+    <item quantity="other">Se omitieron %d entradas ilegibles.</item>
+  </plurals>
+  <string name="sources_added">Se cargó %1$s.</string>
+  <string name="sources_dismiss">Aceptar</string>
+  <!-- AC-PL-07: every failure gets a specific, human-readable message. -->
+  <string name="source_error_no_network">Sin internet. Revisa tu red y vuelve a intentar.</string>
+  <string name="source_error_timeout">El servidor tardó demasiado. Puede estar ocupado o fuera de línea.</string>
+  <string name="source_error_unreachable">No se pudo abrir la dirección. Revisa la URL.</string>
+  <string name="source_error_not_found">Lista no encontrada (404). Puede que el enlace haya cambiado o vencido.</string>
+  <string name="source_error_not_a_playlist">La dirección abrió una página web. Copia el enlace directo de la lista.</string>
+  <string name="source_error_empty">La lista se cargó, pero no tiene canales.</string>
+  <string name="source_error_file_unreadable">No se pudo leer el archivo. Vuelve a elegirlo.</string>
+  <string name="source_error_http_status">El servidor respondió con un error (%1$d).</string>
+  <string name="source_error_unknown">Error al cargar la lista. Inténtalo de nuevo.</string>
+  <string name="source_error_unauthorized">Datos rechazados. Revisa tu usuario y contraseña.</string>
+  <string name="source_error_expired">Suscripción vencida. Contacta a tu proveedor.</string>
+  <string name="source_error_disabled">Cuenta desactivada o bloqueada en el servidor.</string>
+  <string name="source_error_provider_blocked">El proveedor rechaza temporalmente las solicitudes de esta cuenta. Espera unos minutos. Si continúa, contacta a tu proveedor.</string>
+  <!-- What a source is, in words rather than as an enum constant. The television says the
+         same, in its own strings. -->
+  <string name="sources_kind_m3u">Lista M3U</string>
+  <string name="sources_kind_xtream">Cuenta Xtream</string>
+</resources>

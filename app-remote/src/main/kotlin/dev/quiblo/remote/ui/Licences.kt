@@ -57,4 +57,4 @@ internal fun Licences() {
     }
 }
 
-private const val SOURCE_CODE = "https://github.com/quiblo-iptv/quiblo-app"
+private const val SOURCE_CODE = "https://github.com/melolonta/m7a-tv"

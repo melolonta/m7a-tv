@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>01-simbolo</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect id="fondo" x="0" y="0" width="1024" height="1024" fill="#10151f"/>
+    <g id="monograma">
+      <polygon id="M" points="216,654 216,370 286,370 381,504 476,370 556,370 556,654 478,654 478,494 381,628 294,501 294,654" fill="#f4f5fa"/>
+      <polygon id="siete" points="586,370 818,370 818,429 700,654 606,654 721,446 586,446" fill="#22b573"/>
+    </g>
+  </g>
+  <g id="_02-logo-horizontal" data-name="02-logo-horizontal">
+  </g>
+  <g id="_03-logo-blanco" data-name="03-logo-blanco">
+  </g>
+  <g id="_04-logo-negro" data-name="04-logo-negro">
+  </g>
+  <g id="_05-paleta" data-name="05-paleta">
+  </g>
+  <g id="_06-tv-icono" data-name="06-tv-icono">
+  </g>
+  <g id="_07-tv-foreground" data-name="07-tv-foreground">
+  </g>
+  <g id="_08-tv-background" data-name="08-tv-background">
+  </g>
+  <g id="_09-tv-monocromo" data-name="09-tv-monocromo">
+  </g>
+  <g id="_10-tv-inicio" data-name="10-tv-inicio">
+  </g>
+  <g id="_11-banner-tv" data-name="11-banner-tv">
+  </g>
+  <g id="_12-banner-hd" data-name="12-banner-hd">
+  </g>
+  <g id="_13-logo-navegacion" data-name="13-logo-navegacion">
+  </g>
+  <g id="_14-remote-icono" data-name="14-remote-icono">
+  </g>
+  <g id="_15-remote-foreground" data-name="15-remote-foreground">
+  </g>
+  <g id="_16-remote-background" data-name="16-remote-background">
+  </g>
+  <g id="_17-remote-monocromo" data-name="17-remote-monocromo">
+  </g>
+</svg>

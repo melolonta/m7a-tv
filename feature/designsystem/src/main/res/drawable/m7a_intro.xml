@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from 10-tv-inicio.svg by design/m7a/android.mjs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="67.933dp"
+    android:viewportWidth="648" android:viewportHeight="305.7">
+    <path android:fillColor="#f4f5fa" android:pathData="M0,305.7L0,0L75.349,0L177.608,144.239L279.867,0L365.98,0L365.98,305.7L282.02,305.7L282.02,133.475L177.608,277.714L83.96,141.009L83.96,305.7Z" />
+    <path android:fillColor="#22b573" android:pathData="M398.272,0L648,0L648,63.508L520.983,305.7L419.801,305.7L543.588,81.807L398.272,81.807Z" />
+</vector>

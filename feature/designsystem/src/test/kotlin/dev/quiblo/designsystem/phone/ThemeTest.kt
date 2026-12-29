@@ -38,6 +38,8 @@ class ThemeTest {
         assertEquals(Color(0xFF0B0C10), QuibloSurfaceDark)
         assertEquals(Color(0xFF14161D), QuibloSurfaceVariantDark)
         assertEquals(Color(0xFFF3F1EC), QuibloOnBackgroundDark)
-        assertEquals(Color(0xFFFFB648), QuibloPrimaryDark)
+        assertEquals(Color(0xFF22B573), M7aDarkColors.primary)
+        assertEquals(Color(0xFF032518), M7aDarkColors.onPrimary)
+        assertEquals(Color(0xFF103C2A), M7aDarkColors.secondaryContainer)
     }
 }

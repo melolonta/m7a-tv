@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiblo — a free, open source IPTV player.
+  Copyright (C) 2026 The Quiblo Authors
+  Licensed under the GNU General Public License v3.0 or later. See LICENSE.
+-->
+<resources>
+  <string name="app_name">M7A TV</string>
+  <string name="destination_home">Inicio</string>
+  <string name="destination_live">En vivo</string>
+  <string name="destination_vod">Películas</string>
+  <string name="destination_series">Series</string>
+  <string name="destination_favorites">Favoritos</string>
+  <string name="destination_sources">Fuentes</string>
+  <string name="destination_settings">Configuración</string>
+  <string name="destination_remote">Celular como control</string>
+  <string name="bar_switch_profile">Cambiar de perfil</string>
+  <string name="bar_back">Atrás</string>
+  <!-- Profiles -->
+  <!-- First launch (FREEZE.md Amendment 9). The essential text is on the screen; the link
+         is the full version, and nothing depends on the reader following it. -->
+  <string name="consent_what_title">M7A TV</string>
+  <string name="consent_what_body">Reproduce tus propias listas.\n\nLa app no incluye canales, películas ni un buscador de proveedores. Necesitas una lista o una suscripción IPTV para ver contenido.</string>
+  <string name="consent_next">Siguiente</string>
+  <string name="consent_terms_title">Antes de empezar</string>
+  <string name="consent_terms_body">Tú agregas las fuentes y eres responsable de que su uso sea legal donde vives.\n\nTus datos se quedan en este equipo salvo lo que se envía a los servidores que eliges. No hay cuentas, rastreo ni servidor propio.\n\nM7A TV se basa en Quiblo, de The Quiblo Authors. Es software libre bajo la GPLv3 y se ofrece sin garantía.</string>
+  <string name="consent_terms_link">Leer términos completos</string>
+  <string name="consent_start">Empezar a ver</string>
+  <string name="profile_welcome">Te damos la bienvenida a M7A TV</string>
+  <string name="profile_who">¿Quién está viendo?</string>
+  <string name="profile_detail">Cada perfil guarda favoritos y avance. Las listas y la configuración se comparten.</string>
+  <string name="profile_add">Agregar perfil</string>
+  <string name="profile_name">Nombre</string>
+  <string name="profile_guest">Invitado</string>
+  <string name="profile_guest_detail">Al cerrar la sesión no se guarda nada</string>
+  <!-- FEAT-039: what a long press on a profile does, for TalkBack. -->
+  <string name="profile_edit">Cambiar nombre, avatar o eliminar</string>
+  <string name="profile_manage_hint">Mantén presionado un perfil para cambiar su nombre, editar el avatar o eliminarlo.</string>
+  <string name="profile_pick_face">Elige un avatar</string>
+  <!-- What TalkBack says for one of the faces on offer: "Face 3 of 12". -->
+  <string name="profile_face_label">Avatar %1$d de %2$d</string>
+  <string name="profile_save">Guardar</string>
+  <string name="profile_cancel">Cancelar</string>
+</resources>
