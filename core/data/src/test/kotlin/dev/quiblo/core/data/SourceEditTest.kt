@@ -33,6 +33,10 @@ import dev.quiblo.source.api.SourceError
 import dev.quiblo.source.api.SourceReport
 import dev.quiblo.source.api.SourceRequest
 import dev.quiblo.source.api.SourceResult
+import dev.quiblo.core.model.active
+import io.mockk.every
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -99,7 +103,35 @@ class SourceEditTest {
 
     private val channelDao: ChannelDao = mockk(relaxed = true)
 
-    private fun repository(panel: MediaSource) = SourceRepository(
+    @Test
+    fun `selection survives repository recreation and falls back after deletion`() = runTest {
+        val prefs = mockk<android.content.SharedPreferences>()
+        val editor = mockk<android.content.SharedPreferences.Editor>(relaxed = true)
+        val stored = mutableMapOf<String, Long>()
+        every { prefs.getLong(any(), 0L) } answers { stored[firstArg<String>()] ?: 0L }
+        every { prefs.edit() } returns editor
+        every { editor.putLong(any(), any()) } answers {
+            stored[firstArg<String>()] = secondArg<Long>()
+            editor
+        }
+        every { sourceDao.observeAll() } returns flowOf(listOf(row, row.copy(id = 8L)))
+        every { channelDao.sourcesForKind(any()) } returns flowOf(listOf(7L, 8L))
+        val panel = Panel("host", "pass")
+        val repo = repository(panel, prefs)
+        assertEquals(7L, repo.observeSources().first().active()?.id)
+        repo.selectSource(8L)
+        assertEquals(8L, repo.observeSources().first().active()?.id)
+        val movies = dev.quiblo.core.model.MediaKind.VOD
+        repo.selectSource(7L, movies)
+        val reopened = repository(panel, prefs)
+        assertEquals(8L, reopened.observeCatalogue(dev.quiblo.core.model.MediaKind.LIVE).first().active()?.id)
+        assertEquals(7L, reopened.observeCatalogue(movies).first().active()?.id)
+        every { sourceDao.observeAll() } returns flowOf(listOf(row))
+        assertEquals(7L, repo.observeSources().first().active()?.id)
+    }
+
+    private fun repository(panel: MediaSource, prefs: android.content.SharedPreferences? = null) = SourceRepository(
+        selection = prefs,
         sourceDao = sourceDao,
         channelDao = channelDao,
         feedRowDao = mockk<FeedRowDao>(relaxed = true),

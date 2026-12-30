@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.quiblo.core.data.LaunchSync
 import dev.quiblo.core.datastore.ConsentStore
 import dev.quiblo.designsystem.openLink
 import dev.quiblo.player.R
@@ -61,6 +62,7 @@ import org.koin.compose.koinInject
 @Composable
 fun ConsentGate(content: @Composable () -> Unit) {
     val consent: ConsentStore = koinInject()
+    val sync: LaunchSync = koinInject()
 
     // `null` is "the store has not answered yet", a frame or two. Nothing is drawn then: showing
     // the terms to somebody who accepted them a year ago, even for one frame, is worse than a
@@ -70,7 +72,7 @@ fun ConsentGate(content: @Composable () -> Unit) {
 
     when (needsConsent) {
         null -> Unit
-        true -> ConsentScreens(onAccept = { scope.launch { consent.accept() } })
+        true -> ConsentScreens(onAccept = { scope.launch { sync.acceptWithPublicLists(consent) } })
         else -> content()
     }
 }

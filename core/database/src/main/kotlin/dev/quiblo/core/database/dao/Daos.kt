@@ -159,6 +159,9 @@ data class ChannelTitle(
 @Suppress("TooManyFunctions")
 @Dao
 interface ChannelDao {
+    @Query("SELECT DISTINCT sourceId FROM channels WHERE kind = :kind")
+    fun sourcesForKind(kind: String): Flow<List<Long>>
+
 
     /**
      * The single browse query.

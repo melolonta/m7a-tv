@@ -65,7 +65,7 @@ class TvFormButtonsTest {
 
     @Test
     fun `down from the password lands on save`() {
-        show { TvAddSourceForm(remember { FocusRequester() }, { _, _ -> true }, { _, _, _, _ -> true }, onCancel = {}) }
+        show { TvAddSourceForm(remember { FocusRequester() }, { _, _, _ -> true }, { _, _, _, _ -> true }, onCancel = {}) }
         leave("Password (Xtream only)", Key.DirectionDown)
 
         compose.onNodeWithText("Save").assertIsFocused()
@@ -73,8 +73,10 @@ class TvFormButtonsTest {
 
     @Test
     fun `right from save is still the button beside it`() {
-        show { TvAddSourceForm(remember { FocusRequester() }, { _, _ -> true }, { _, _, _, _ -> true }, onCancel = {}) }
+        show { TvAddSourceForm(remember { FocusRequester() }, { _, _, _ -> true }, { _, _, _, _ -> true }, onCancel = {}) }
         leave("Password (Xtream only)", Key.DirectionDown)
+        press(Key.DirectionRight)
+        compose.onNodeWithText("Live").assertIsFocused()
         press(Key.DirectionRight)
 
         compose.onNodeWithText("Cancel").assertIsFocused()

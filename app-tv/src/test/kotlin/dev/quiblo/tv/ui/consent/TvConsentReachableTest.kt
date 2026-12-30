@@ -80,13 +80,9 @@ class TvConsentReachableTest {
 
         compose.onNodeWithText(USE_PHONE).assertIsDisplayed()
         compose.onNodeWithText(ADD_PLAYLIST).assertIsDisplayed()
-        compose.onNodeWithText(SKIP).assertIsDisplayed()
+        compose.onNodeWithText(DEFAULT_LISTS).assertIsDisplayed()
         assertEquals("The second press turns a page too — the terms are not the last word.", 0, accepted)
 
-        // Skip is the last control on the page, so the remote has to walk to it. That is the
-        // point: a viewer with no playlist to hand must be able to reach the way past.
-        press(Key.DirectionRight)
-        press(Key.DirectionRight)
         press(Key.DirectionCenter)
         assertEquals("Skipping the playlist turns the page; it does not accept.", 0, accepted)
 
@@ -108,8 +104,6 @@ class TvConsentReachableTest {
         showTheScreen()
         press(Key.DirectionCenter)
         press(Key.DirectionCenter)
-        press(Key.DirectionRight)
-        press(Key.DirectionRight)
         press(Key.DirectionCenter)
 
         compose.onNodeWithText(METADATA_TITLE).assertIsDisplayed()
@@ -134,18 +128,20 @@ class TvConsentReachableTest {
         compose.onNodeWithText(USE_PHONE).assertIsDisplayed()
 
         compose.onNodeWithText(ADD_PLAYLIST).assertIsDisplayed()
-        compose.onNodeWithText(SKIP).assertIsDisplayed()
+        compose.onNodeWithText(DEFAULT_LISTS).assertIsDisplayed()
     }
 
     /** The two ways in lead to each other, because a phone that will not connect is found out on the second. */
     @Test
     fun `the phone page leads to the form`() {
         showTheScreen()
-        repeat(3) { press(Key.DirectionCenter) }
+        repeat(2) { press(Key.DirectionCenter) }
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
 
         compose.onNodeWithText(TYPE_INSTEAD).assertIsDisplayed()
         // With the code and its steps there is no room for it, and the button would be under the edge.
-        compose.onNodeWithText("Add the M3U playlist", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("The playlists will load", substring = true).assertDoesNotExist()
         compose.onNodeWithText(TYPE_INSTEAD).requestFocus()
         press(Key.DirectionCenter)
 
@@ -262,6 +258,7 @@ class TvConsentReachableTest {
         const val ADD_PLAYLIST = "Type it here"
         const val TYPE_INSTEAD = "Type it here instead"
         const val NOT_NOW = "Not now"
+        const val DEFAULT_LISTS = "Use default playlists"
         const val SKIP = "Skip for later"
         const val GET_A_KEY = "Get a key"
 
@@ -272,6 +269,6 @@ class TvConsentReachableTest {
         const val TMDB_URL = "themoviedb.org/settings/api"
 
         /** From `tv_consent_terms_body`. */
-        const val RESPONSIBILITY = "you are responsible for them"
+        const val RESPONSIBILITY = "Only watch content you are authorized to access"
     }
 }

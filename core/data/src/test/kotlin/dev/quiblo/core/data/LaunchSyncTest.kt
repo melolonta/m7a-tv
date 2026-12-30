@@ -224,6 +224,39 @@ class LaunchSyncTest {
         coVerify(exactly = 2) { sources.refresh(1L, merge = true) }
     }
 
+    @Test
+    fun `Mexico loads first and an existing list is not duplicated`() {
+        val lists = missingPublicLists(emptyList())
+        val mexico = "https://iptv-org.github.io/iptv/countries/mx.m3u"
+        val global = "https://iptv-org.github.io/iptv/index.m3u"
+        assertTrue(lists.map { it.second } == listOf(
+            mexico, "https://iptv-org.github.io/iptv/countries/es.m3u",
+            "https://iptv-org.github.io/iptv/languages/spa.m3u", global,
+        ))
+        assertTrue(missingPublicLists(listOf(" $mexico#mx ")).size == 3)
+        assertTrue(missingPublicLists(lists.map { it.second }).isEmpty())
+        assertTrue(missingPublicLists(emptyList(), upgrade = true) == lists.subList(1, 3))
+    }
+
+    @Test
+    fun `already accepted setup does not reinstall deleted lists`() = runTest {
+        val consent = mockk<dev.quiblo.core.datastore.ConsentStore>()
+        coEvery { consent.needsConsent } returns kotlinx.coroutines.flow.flowOf(false)
+        launchSync().acceptWithPublicLists(consent)
+        coVerify(exactly = 0) { sources.registerPublicLists(any()) }
+    }
+
+    @Test
+    fun `mixed playlists classify files and direct episodes while explicit movies include HLS`() {
+        val item = dev.quiblo.core.model.Channel(
+            id = 1, sourceId = 1, name = "Channel", streamUrl = "https://example.org/video.m3u8",
+        )
+        assertTrue(PlaylistMode.MIXED.classify(item).name == "LIVE")
+        assertTrue(PlaylistMode.MOVIES.classify(item).name == "VOD")
+        assertTrue(PlaylistMode.MIXED.classify(item.copy(name = "Example S01E03")).name == "SERIES")
+        assertTrue(PlaylistMode.MIXED.classify(item.copy(streamUrl = "https://example.org/a.mp4?t=1")).name == "VOD")
+    }
+
     private var clock = 1_000_000_000_000L
 
     /** On the test's own clock, and on a scope that is not the caller's — which is the point. */

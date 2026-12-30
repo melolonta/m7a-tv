@@ -68,4 +68,5 @@
          same, in its own strings. -->
     <string name="sources_kind_m3u">M3U playlist</string>
     <string name="sources_kind_xtream">Xtream account</string>
+    <string-array name="playlist_modes"><item>Live</item><item>Movies</item><item>Series</item><item>Mixed</item></string-array>
 </resources>

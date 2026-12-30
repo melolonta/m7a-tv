@@ -343,7 +343,7 @@ data class BrowseFeed(
 @Suppress("LongParameterList")
 class BrowseViewModel(
     private val feed: BrowseFeed,
-    sourceRepository: SourceRepository,
+    private val sourceRepository: SourceRepository,
     private val channelRepository: ChannelRepository,
     private val categoryRepository: CategoryRepository,
     private val guideRepository: GuideRepository,
@@ -416,7 +416,24 @@ class BrowseViewModel(
         data class Resolved(val id: Long?) : ActiveSource
     }
 
-    private val activeSourceId: StateFlow<ActiveSource> = sourceRepository.observeSources()
+    private val catalogue = if (feed.scope == BrowseScope.CATALOGUE || feed.scope == BrowseScope.CATEGORY_ROWS) {
+        sourceRepository.observeCatalogue(feed.kind)
+    } else sourceRepository.observeSources()
+
+    val liveSources = catalogue.map { sources ->
+        val active = sources.active()?.id
+        sources.filter { it.lastRefreshedEpochMillis != null }.sortedBy { it.id }
+            .map { LiveSource(it.id, it.name.removePrefix("IPTV-ORG · "), it.id == active) }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), emptyList())
+
+    val hasSelector = feed.scope == BrowseScope.CATALOGUE
+
+    fun selectSource(id: Long) {
+        if (liveSources.value.any { it.id == id && !it.selected }) sourceRepository.selectSource(id, feed.kind)
+    }
+
+    private var viewedSource: Long? = null
+    private val activeSourceId: StateFlow<ActiveSource> = catalogue
         .map { sources -> ActiveSource.Resolved(sources.active()?.id) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ActiveSource.Unknown)
 
@@ -426,8 +443,8 @@ class BrowseViewModel(
         ::Pair,
     )
         .flatMapLatest { (active, profileId) ->
-            startAgainFor(profileId)
             val sourceId = (active as? ActiveSource.Resolved)?.id
+            startAgainFor(profileId, sourceId)
             when {
                 active is ActiveSource.Unknown -> flowOf(BrowseUiState(isLoading = true))
                 sourceId == null -> flowOf(BrowseUiState(isLoading = false, hasSource = false))
@@ -450,8 +467,10 @@ class BrowseViewModel(
      * Done here, between one viewer's feed and the next, and not from a collector of its own: the old
      * feed picks a new slider the moment it sees an empty one, and would pick it from its own rows.
      */
-    private fun startAgainFor(profileId: Long) {
-        if (profileId == viewer) return
+    private fun startAgainFor(profileId: Long, sourceId: Long?) {
+        val previous = viewedSource
+        viewedSource = sourceId
+        if (profileId == viewer && (previous == null || previous == sourceId)) return
         viewer = profileId
         heroJob?.cancel()
         heroItems.value = emptyList()

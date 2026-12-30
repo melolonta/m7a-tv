@@ -69,7 +69,7 @@ class ConsentStore(context: Context) {
          * content. Fixing a typo or rewording a sentence does not qualify, and raising it for
          * one is how a consent screen becomes something people learn to press through.
          */
-        const val CURRENT_VERSION = 1
+        const val CURRENT_VERSION = 3
 
         private val ACCEPTED_VERSION = intPreferencesKey("accepted_terms_version")
     }

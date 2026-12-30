@@ -72,7 +72,8 @@ fun QuibloNavHost(
             when (channel.kind) {
                 MediaKind.LIVE -> play(channel)
                 MediaKind.VOD -> navController.navigate(MovieDetailRoute(channel.id))
-                MediaKind.SERIES -> navController.navigate(SeriesDetailRoute(channel.id))
+                MediaKind.SERIES -> if (channel.providerStreamId == null && channel.streamUrl.isNotBlank()) play(channel)
+                    else navController.navigate(SeriesDetailRoute(channel.id))
             }
         }
 
@@ -107,7 +108,7 @@ fun QuibloNavHost(
         composable<SeriesRoute> {
             SeriesScreen(
                 onItemClick = { channel ->
-                    navController.navigate(SeriesDetailRoute(channel.id))
+                    open(channel)
                 },
             )
         }

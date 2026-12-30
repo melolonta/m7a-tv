@@ -21,6 +21,7 @@ package dev.quiblo.core.data
 import dev.quiblo.core.database.dao.ChannelDao
 import dev.quiblo.core.database.dao.FeedRowDao
 import dev.quiblo.core.database.dao.SourceDao
+import dev.quiblo.core.model.MediaKind
 import dev.quiblo.core.model.LiveFormat
 import dev.quiblo.core.model.Source
 import dev.quiblo.core.model.SourceKind
@@ -33,7 +34,8 @@ import dev.quiblo.source.api.SourceRequest
 import dev.quiblo.source.api.SourceResult
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 
 /** The outcome of adding or refreshing a source. */
@@ -57,11 +59,51 @@ class SourceRepository(
     private val feedRowDao: FeedRowDao,
     private val mediaSources: Map<SourceKind, MediaSource>,
     private val credentialStore: CredentialStore,
+    private val selection: android.content.SharedPreferences? = null,
     private val now: () -> Long = System::currentTimeMillis,
 ) {
 
+    internal suspend fun registerPublicLists(upgrade: Boolean): List<Long> {
+        val existing = sourceDao.allOnce().map { it.url }
+        return missingPublicLists(existing, upgrade).map { (name, url) ->
+            val source = Source(
+                id = Source.UNSAVED_ID,
+                name = name,
+                kind = SourceKind.M3U,
+                url = url,
+                createdAtEpochMillis = now(),
+            )
+            sourceDao.insert(source.toEntity().copy(id = 0L))
+        }
+    }
+
+    private val preferred = MutableStateFlow(selection?.getLong("source", 0L) ?: 0L)
+
+    private val otherChoices = MutableStateFlow(
+        MediaKind.entries.associateWith { selection?.getLong(it.name, 0L) ?: 0L }
+    )
+
+    fun observeCatalogue(kind: MediaKind): Flow<List<Source>> =
+        combine(observeSources(), channelDao.sourcesForKind(kind.name), otherChoices) { sources, ids, choices ->
+            val available = sources.filter { it.id in ids }
+            if (kind == MediaKind.LIVE) available else available.sortedBy { it.id }
+                .sortedByDescending { it.id == choices[kind] }
+        }
+
+    fun selectSource(id: Long, kind: MediaKind = MediaKind.LIVE) {
+        if (kind != MediaKind.LIVE) {
+            selection?.edit()?.putLong(kind.name, id)?.apply()
+            otherChoices.value = otherChoices.value + (kind to id)
+            return
+        }
+        selection?.edit()?.putLong("source", id)?.apply()
+        preferred.value = id
+    }
+
     fun observeSources(): Flow<List<Source>> =
-        sourceDao.observeAll().map { entities -> entities.map { it.toDomain() } }
+        combine(sourceDao.observeAll(), preferred) { entities, id ->
+            entities.map { it.toDomain() }.sortedByDescending { it.id == id }
+        }
 
     /**
      * Adds a source and immediately loads it.
@@ -75,6 +117,7 @@ class SourceRepository(
         url: String,
         kind: SourceKind,
         credentials: Credentials? = null,
+        mode: PlaylistMode = PlaylistMode.LIVE,
     ): RefreshOutcome {
         val entity = Source(
             id = Source.UNSAVED_ID,
@@ -85,6 +128,7 @@ class SourceRepository(
         ).toEntity().copy(id = 0L)
 
         val sourceId = sourceDao.insert(entity)
+        if (kind == SourceKind.M3U && mode != PlaylistMode.LIVE) saveMode(sourceId, mode)
 
         // Stored before the first load, because the load needs them, and stored encrypted
         // rather than on the source row so a database dump cannot leak them (AC-XT-04).
@@ -198,13 +242,20 @@ class SourceRepository(
      * network does not empty a list the user was already looking at (AC-DATA-05). A load that
      * succeeded without its films leaves the stored films for the same reason (`BUG-071`).
      */
+    private fun saveMode(id: Long, mode: PlaylistMode) {
+        selection?.edit()?.putString("mode.$id", mode.name)?.apply()
+    }
+
     private suspend fun store(sourceId: Long, result: SourceResult, merge: Boolean): RefreshOutcome =
         when (result) {
             is SourceResult.Failure -> RefreshOutcome.Failure(result.error)
 
             is SourceResult.Success -> {
+                val saved = selection?.getString("mode.$sourceId", null)
+                val mode = PlaylistMode.entries.firstOrNull { it.name == saved }
                 val entities = result.channels.mapIndexed { index, channel ->
-                    channel.toEntity(sortIndex = index)
+                    val entry = if (mode == null) channel else channel.copy(kind = mode.classify(channel))
+                    entry.toEntity(sortIndex = index)
                 }
                 val unreadKinds = result.unread.mapTo(mutableSetOf()) { it.name }
                 if (merge) {

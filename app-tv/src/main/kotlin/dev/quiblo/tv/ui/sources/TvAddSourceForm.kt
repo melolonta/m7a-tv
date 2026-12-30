@@ -64,7 +64,7 @@ import dev.quiblo.tv.ui.common.downLandsOn
 @Composable
 internal fun TvAddSourceForm(
     focusRequester: FocusRequester,
-    onAddM3u: (String, String) -> Boolean,
+    onAddM3u: (String, String, dev.quiblo.core.data.PlaylistMode) -> Boolean,
     onAddXtream: (String, String, String, String) -> Boolean,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
@@ -84,6 +84,7 @@ internal fun TvAddSourceForm(
 
     // Set when a save was refused, so the refusal says something. A form that simply does
     // nothing when Save is pressed is indistinguishable from a broken button.
+    var mode by remember { mutableStateOf(dev.quiblo.core.data.PlaylistMode.LIVE) }
     var wasRejected by remember { mutableStateOf(false) }
     val save = remember { FocusRequester() }
 
@@ -148,21 +149,30 @@ internal fun TvAddSourceForm(
                         !canSubmit -> false
                         // Neither credential given means a playlist; either one given means
                         // an account, and an account needs both.
-                        username.isBlank() && password.isBlank() -> onAddM3u(name, url)
+                        username.isBlank() && password.isBlank() -> onAddM3u(name, url, mode)
                         else -> onAddXtream(name, url, username, password)
                     }
                     wasRejected = !accepted
                 },
                 modifier = Modifier
-                    .width(BUTTON_WIDTH)
+                    .weight(1f)
                     .focusRequester(save),
                 // The one thing on this screen a viewer is here to press.
                 hasGlow = true,
             )
+            if (username.isBlank() && password.isBlank()) {
+                val modes = dev.quiblo.core.data.PlaylistMode.entries
+                val labels = androidx.compose.ui.res.stringArrayResource(R.array.playlist_modes)
+                TvFocusRow(
+                    label = labels[mode.ordinal],
+                    onClick = { mode = modes[(mode.ordinal + 1) % modes.size] },
+                    modifier = Modifier.width(160.dp),
+                )
+            }
             TvFocusRow(
                 label = cancelLabel,
                 onClick = onCancel,
-                modifier = Modifier.width(BUTTON_WIDTH),
+                modifier = Modifier.weight(1f),
             )
         }
     }

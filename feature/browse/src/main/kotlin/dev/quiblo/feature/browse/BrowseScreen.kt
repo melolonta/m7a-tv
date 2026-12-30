@@ -200,6 +200,26 @@ fun BrowseScreen(
     }
 
     Column(modifier = modifier.fillMaxSize()) {
+        val sources by viewModel.liveSources.collectAsStateWithLifecycle()
+        if (viewModel.hasSelector && sources.size > 1) {
+            androidx.compose.foundation.lazy.LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(sources.size, key = { sources[it].id }) { index ->
+                    val source = sources[index]
+                    androidx.compose.material3.FilterChip(
+                        selected = source.selected,
+                        onClick = {
+                            viewModel.selectSource(source.id)
+                            gridState.requestScrollToItem(0)
+                            listState.requestScrollToItem(0)
+                        },
+                        label = { Text(if (source.selected) "✓ " + source.name else source.name) },
+                    )
+                }
+            }
+        }
         BrowseHeader(
             query = query,
             onQueryChange = viewModel::search,
@@ -208,7 +228,7 @@ fun BrowseScreen(
             // The chip shows the local name, while the state keeps the provider's title —
             // renaming must not change what the filter matches on.
             selectedCategory = state.selectedCategory,
-            selectedCategoryLabel = state.categories
+            selectedCategoryLabel = localizedCategories(state.categories)
                 .firstOrNull { it.title == state.selectedCategory }
                 ?.displayTitle,
             isGridView = isGridView,
@@ -248,7 +268,7 @@ fun BrowseScreen(
 
     if (showCategorySheet) {
         CategoryPickerSheet(
-            categories = state.categories,
+            categories = localizedCategories(state.categories),
             selectedCategory = state.selectedCategory,
             onSelectCategory = viewModel::selectCategory,
             onDismiss = { showCategorySheet = false },

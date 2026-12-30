@@ -129,9 +129,9 @@ fun SourcesScreen(
     if (showAddDialog) {
         AddSourceDialog(
             onDismiss = { showAddDialog = false },
-            onConfirmM3u = { name, location ->
+            onConfirmM3u = { name, location, mode ->
                 showAddDialog = false
-                viewModel.addM3uSource(name, location)
+                viewModel.addM3uSource(name, location, mode)
             },
             onConfirmXtream = { name, base, user, password ->
                 showAddDialog = false
@@ -227,9 +227,10 @@ private fun SourceRow(
 @Composable
 private fun AddSourceDialog(
     onDismiss: () -> Unit,
-    onConfirmM3u: (name: String, location: String) -> Unit,
+    onConfirmM3u: (name: String, location: String, mode: dev.quiblo.core.data.PlaylistMode) -> Unit,
     onConfirmXtream: (name: String, base: String, user: String, password: String) -> Unit,
 ) {
+    var mode by remember { mutableStateOf(dev.quiblo.core.data.PlaylistMode.LIVE) }
     var xtreamSelected by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     var url by remember { mutableStateOf("") }
@@ -240,7 +241,7 @@ private fun AddSourceDialog(
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri != null) onConfirmM3u(name, uri.toString())
+        if (uri != null) onConfirmM3u(name, uri.toString(), mode)
     }
 
     val canConfirm = if (xtreamSelected) {
@@ -258,6 +259,13 @@ private fun AddSourceDialog(
                     xtreamSelected = xtreamSelected,
                     onSelect = { xtreamSelected = it },
                 )
+                if (!xtreamSelected) {
+                    val labels = androidx.compose.ui.res.stringArrayResource(R.array.playlist_modes)
+                    val modes = dev.quiblo.core.data.PlaylistMode.entries
+                    androidx.compose.material3.OutlinedButton(onClick = { mode = modes[(mode.ordinal + 1) % modes.size] }) {
+                        Text(labels[mode.ordinal] + "  ▾")
+                    }
+                }
                 CommonFields(
                     name = name,
                     url = url,
@@ -285,7 +293,7 @@ private fun AddSourceDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (xtreamSelected) onConfirmXtream(name, url, username, password) else onConfirmM3u(name, url)
+                    if (xtreamSelected) onConfirmXtream(name, url, username, password) else onConfirmM3u(name, url, mode)
                 },
                 enabled = canConfirm,
             ) {

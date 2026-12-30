@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   Quiblo — a free, open source IPTV player.
   Copyright (C) 2026 The Quiblo Authors
@@ -17,16 +17,17 @@
   <!-- First launch (FREEZE.md Amendment 9). The essential text is here rather than only
          behind the link, because a television has no browser worth using. -->
   <string name="tv_consent_what_title">M7A TV</string>
-  <string name="tv_consent_what_body">Reproduce tus propias listas.\n\nLa app no incluye canales, películas ni un buscador de proveedores. Necesitas una lista o una suscripción IPTV para ver contenido.</string>
+  <string name="tv_consent_what_body">Se agregarán las listas nuevas de IPTV-ORG (México, España, Español y Global). Puedes quitar cualquier fuente. Usa solo contenido autorizado.</string>
   <string name="tv_consent_next">Siguiente</string>
   <string name="tv_consent_terms_title">Antes de empezar</string>
-  <string name="tv_consent_terms_body">Tú agregas las fuentes y eres responsable de que su uso sea legal donde vives.\n\nTus datos se quedan en este equipo salvo lo que se envía a los servidores que eliges. No hay cuentas, rastreo ni servidor propio.\n\nSi activas la búsqueda de actualizaciones, la app consulta GitHub al abrirse sin enviar datos personales.\n\nM7A TV se basa en Quiblo, de The Quiblo Authors. Es software libre bajo la GPLv3 y se ofrece sin garantía.</string>
+  <string name="tv_consent_terms_body">La app consulta IPTV-ORG para actualizar las listas y se conecta a los servidores de las emisoras. Los canales pueden repetirse o tener restricciones regionales. Usa solo contenido que tengas derecho a ver.\n\nTus listas y favoritos se guardan en este dispositivo. M7A TV se basa en Quiblo de The Quiblo Authors, bajo GPLv3 o posterior, sin garantía.</string>
   <string name="tv_consent_terms_link">Consulta los términos originales en quiblo-iptv.github.io/quiblo-wiki/wiki/terms</string>
   <string name="tv_consent_start">Empezar a ver</string>
   <!-- The third page. A viewer who has just agreed to the terms has nothing to watch until
          they add a source, and the alternative was leaving them to find it in Settings. -->
-  <string name="tv_consent_playlist_title">Tu lista</string>
-  <string name="tv_consent_playlist_body">Agrega tu lista M3U o cuenta Xtream para cargarla ahora.\n\nTambién puedes hacerlo después en Configuración → Listas y cuentas.</string>
+  <string name="tv_consent_use_defaults">Usar listas predeterminadas</string>
+    <string name="tv_consent_playlist_title">Tus listas</string>
+  <string name="tv_consent_playlist_body">Las listas se cargarán al terminar. Si quieres agregar otra lista, usa el celular o escríbela aquí.</string>
   <string name="tv_consent_playlist_phone">Usar el celular</string>
   <string name="tv_consent_playlist_add">Escribir aquí</string>
   <string name="tv_consent_playlist_skip">Omitir por ahora</string>
@@ -409,4 +410,5 @@
     <item quantity="one">%1$d temporada</item>
     <item quantity="other">%1$d temporadas</item>
   </plurals>
+    <string-array name="playlist_modes"><item>En vivo</item><item>Películas</item><item>Series</item><item>Mixto</item></string-array>
 </resources>

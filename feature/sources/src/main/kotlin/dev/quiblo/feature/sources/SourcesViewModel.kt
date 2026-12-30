@@ -74,13 +74,13 @@ class SourcesViewModel(
      * leaving no source, no message, and no way to tell that from never having pressed the
      * button at all.
      */
-    fun addM3uSource(name: String, location: String): Boolean {
+    fun addM3uSource(name: String, location: String, mode: dev.quiblo.core.data.PlaylistMode = dev.quiblo.core.data.PlaylistMode.LIVE): Boolean {
         if (location.isBlank()) return false
 
         _addState.value = AddSourceState.Working
         viewModelScope.launch {
             val label = name.ifBlank { nameFromAddress(location) }
-            when (val outcome = repository.addSource(label, location, SourceKind.M3U)) {
+            when (val outcome = repository.addSource(label, location, SourceKind.M3U, mode = mode)) {
                 is RefreshOutcome.Failure -> _addState.value = AddSourceState.Failed(outcome.error)
 
                 is RefreshOutcome.Success -> _addState.value = AddSourceState.Added(

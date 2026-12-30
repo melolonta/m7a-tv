@@ -152,6 +152,39 @@ fun TvPosterRows(
     val settings: PlayerSettingsRepository = koinInject()
     val merged by settings.mergeCategories.collectAsStateWithLifecycle(false)
 
+    Column(modifier) {
+        if (!favouritesOnly) {
+            val repository: dev.quiblo.core.data.SourceRepository = koinInject()
+            val sources by remember(repository, kind) { repository.observeCatalogue(kind) }
+                .collectAsStateWithLifecycle(emptyList())
+            if (sources.size > 1) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val selected = sources.first().id
+                    val ordered = sources.sortedBy { it.id }
+                    items(ordered.size, key = { ordered[it].id }) { index ->
+                        val source = ordered[index]
+                        dev.quiblo.tv.ui.common.TvFocusRow(
+                            label = (if (source.id == selected) "● " else "○ ") + source.name,
+                            onClick = { repository.selectSource(source.id, kind) },
+                            modifier = Modifier.width(210.dp),
+                        )
+                    }
+                }
+            }
+        }
+        PosterContent(kind, onPlay, onResume, Modifier.weight(1f), favouritesOnly, merged)
+    }
+}
+
+@Composable
+private fun PosterContent(
+    kind: MediaKind,
+    onPlay: (List<Channel>, Int) -> Unit,
+    onResume: (Channel) -> Unit,
+    modifier: Modifier,
+    favouritesOnly: Boolean,
+    merged: Boolean,
+) {
     if (merged && !favouritesOnly) {
         TvMergedGrid(kind = kind, onPlay = onPlay, modifier = modifier)
     } else {

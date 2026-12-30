@@ -143,8 +143,8 @@ fun TvSourcesScreen(
                         // The form closes only when the save was actually accepted. It used to
                         // close either way, so a rejected save left no source, no message, and
                         // nothing to distinguish it from never having pressed Save.
-                        onAddM3u = { name, url ->
-                            viewModel.addM3uSource(name, url).also { showForm = !it }
+                        onAddM3u = { name, url, mode ->
+                            viewModel.addM3uSource(name, url, mode).also { showForm = !it }
                         },
                         onAddXtream = { name, url, user, pass ->
                             viewModel.addXtreamSource(name, url, user, pass).also { showForm = !it }

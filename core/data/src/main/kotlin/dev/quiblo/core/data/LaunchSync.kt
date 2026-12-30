@@ -18,12 +18,15 @@
 
 package dev.quiblo.core.data
 
+import dev.quiblo.core.datastore.ConsentStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -63,6 +66,23 @@ class LaunchSync(
 ) {
 
     private val lock = Mutex()
+    private val setupLock = Mutex()
+
+    /** Register only new defaults on upgrade. Future launches and terms revisions respect deletions. */
+    suspend fun acceptWithPublicLists(consent: ConsentStore) {
+        setupLock.withLock {
+            if (!consent.needsConsent.first()) return
+            val version = consent.acceptedVersion.first() ?: 0
+            val added = if (version < 3) {
+                sourceRepository.registerPublicLists(upgrade = version >= 2)
+            } else {
+                emptyList()
+            }
+            consent.accept()
+            if (added.isNotEmpty()) scope.launch { refreshSources(added) }
+        }
+    }
+
     private var running: Deferred<Unit>? = null
 
     /** When the last run ended, whatever it found. Null until one has. */
@@ -110,16 +130,16 @@ class LaunchSync(
 
     private suspend fun run() {
         try {
-            refreshEverySource()
+            refreshSources(sourceRepository.allSourceIds())
         } finally {
             finishedAtEpochMillis = now()
         }
     }
 
-    private suspend fun refreshEverySource() {
+    private suspend fun refreshSources(ids: List<Long>) {
         // One at a time, and every one attempted: two accounts where the first is down should
         // still leave the second up to date, which is the rule the scheduled sync keeps too.
-        for (sourceId in sourceRepository.allSourceIds()) {
+        for (sourceId in ids) {
             try {
                 sourceRepository.refresh(sourceId, merge = true)
             } catch (cancelled: CancellationException) {

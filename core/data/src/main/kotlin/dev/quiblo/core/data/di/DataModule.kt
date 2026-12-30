@@ -103,6 +103,7 @@ val dataModule: Module = module {
             feedRowDao = get(),
             mediaSources = get<Map<SourceKind, MediaSource>>().mapValues { get<HomeNetwork>().around(it.value) },
             credentialStore = get(),
+            selection = get<Context>().getSharedPreferences("catalogue", Context.MODE_PRIVATE),
         )
     }
     single { HomeNetwork(isAllowed = get<Context>()::mayReachTheHome) }

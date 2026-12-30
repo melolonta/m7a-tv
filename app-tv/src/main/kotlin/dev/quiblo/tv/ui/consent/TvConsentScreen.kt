@@ -277,20 +277,20 @@ private enum class Entry { NONE, PHONE, TYPED }
 private fun HowToAdd(focusRequester: FocusRequester, onChoose: (Entry) -> Unit, onSkip: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         TvChip(
-            label = stringResource(R.string.tv_consent_playlist_phone),
+            label = stringResource(R.string.tv_consent_use_defaults),
             isSelected = true,
-            onClick = { onChoose(Entry.PHONE) },
+            onClick = onSkip,
             modifier = Modifier.focusRequester(focusRequester),
+        )
+        TvChip(
+            label = stringResource(R.string.tv_consent_playlist_phone),
+            isSelected = false,
+            onClick = { onChoose(Entry.PHONE) },
         )
         TvChip(
             label = stringResource(R.string.tv_consent_playlist_add),
             isSelected = false,
             onClick = { onChoose(Entry.TYPED) },
-        )
-        TvChip(
-            label = stringResource(R.string.tv_consent_playlist_skip),
-            isSelected = false,
-            onClick = onSkip,
         )
     }
 }

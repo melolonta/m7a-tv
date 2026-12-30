@@ -224,6 +224,7 @@ fun TvApp(
 @Composable
 private fun TvConsentGate(content: @Composable () -> Unit) {
     val consent: ConsentStore = koinInject()
+    val sync: LaunchSync = koinInject()
 
     // `null` is "the store has not answered yet", a frame or two. Nothing is drawn then, because
     // flashing the terms at somebody who accepted them a year ago is worse than a blank frame.
@@ -232,7 +233,7 @@ private fun TvConsentGate(content: @Composable () -> Unit) {
 
     when (needsConsent) {
         null -> Unit
-        true -> TvConsentScreen(onAccept = { scope.launch { consent.accept() } })
+        true -> TvConsentScreen(onAccept = { scope.launch { sync.acceptWithPublicLists(consent) } })
         else -> content()
     }
 }
@@ -627,7 +628,9 @@ private fun overlayFor(items: List<Channel>, index: Int, origin: WatchOrigin): T
     return when (channel.kind) {
         MediaKind.LIVE -> TvOverlay.Playing(TvPlaybackRequest.Live.chosenFrom(items, index))
         MediaKind.VOD -> TvOverlay.Movie(channel, origin)
-        MediaKind.SERIES -> TvOverlay.Series(channel, origin = origin)
+        MediaKind.SERIES -> if (channel.streamUrl.isNotBlank() && channel.providerStreamId == null) {
+            TvOverlay.Playing(TvPlaybackRequest.Film(channel, origin = origin))
+        } else TvOverlay.Series(channel, origin = origin)
     }
 }
 
@@ -635,7 +638,9 @@ private fun overlayFor(items: List<Channel>, index: Int, origin: WatchOrigin): T
 private fun detailFor(channel: Channel): TvOverlay = when (channel.kind) {
     // Reached from continue-watching, which is a different sort of choice: the viewer is picking
     // something up rather than deciding on it.
-    MediaKind.SERIES -> TvOverlay.Series(channel, origin = WatchOrigin.CONTINUE)
+    MediaKind.SERIES -> if (channel.streamUrl.isNotBlank() && channel.providerStreamId == null) {
+            TvOverlay.Playing(TvPlaybackRequest.Film(channel, origin = WatchOrigin.CONTINUE))
+        } else TvOverlay.Series(channel, origin = WatchOrigin.CONTINUE)
     else -> TvOverlay.Movie(channel, origin = WatchOrigin.CONTINUE)
 }
 

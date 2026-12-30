@@ -19,16 +19,17 @@
     <!-- First launch (FREEZE.md Amendment 9). The essential text is here rather than only
          behind the link, because a television has no browser worth using. -->
     <string name="tv_consent_what_title">M7A TV</string>
-    <string name="tv_consent_what_body">A player for playlists you already have.\n\nIt ships with no channels, no films and no way to find any. If you do not already have a playlist or an IPTV subscription, there is nothing here to watch yet — and this project will not help you find one.</string>
+    <string name="tv_consent_what_body">New IPTV-ORG lists include Mexico, Spain, Spanish and Global. You can remove any source. Only use authorized content.</string>
     <string name="tv_consent_next">Next</string>
     <string name="tv_consent_terms_title">Before you start</string>
-    <string name="tv_consent_terms_body">You add your own sources, and you are responsible for them — including whether watching them is legal where you live.\n\nNothing you enter leaves this device except to the servers you name yourself. There is no account, no tracking, and no server of ours.\n\nThe one exception is the update check: if you turn it on in Settings, M7A TV asks its own releases page once each time it opens whether a newer version exists. It sends nothing about you.\n\nM7A TV is based on Quiblo by The Quiblo Authors. It is free software under the GPLv3 and comes with no warranty of any kind.</string>
+    <string name="tv_consent_terms_body">The app contacts IPTV-ORG for playlist updates and connects to broadcaster servers. Channels may overlap or have regional restrictions. Only watch content you are authorized to access.\n\nLists and favorites are stored locally. M7A TV is based on Quiblo by The Quiblo Authors, GPLv3 or later, without warranty.</string>
     <string name="tv_consent_terms_link">The full terms are at quiblo-iptv.github.io/quiblo-wiki/wiki/terms</string>
     <string name="tv_consent_start">Start watching</string>
     <!-- The third page. A viewer who has just agreed to the terms has nothing to watch until
          they add a source, and the alternative was leaving them to find it in Settings. -->
-    <string name="tv_consent_playlist_title">Your playlist</string>
-    <string name="tv_consent_playlist_body">Add the M3U playlist or Xtream account you already have, and M7A TV will load it now.\n\nYou can do this later instead — it is under Settings, in Playlists and accounts.</string>
+    <string name="tv_consent_use_defaults">Use default playlists</string>
+    <string name="tv_consent_playlist_title">Your playlists</string>
+    <string name="tv_consent_playlist_body">The playlists will load after setup. You can also add another playlist.</string>
     <string name="tv_consent_playlist_phone">Use your phone</string>
     <string name="tv_consent_playlist_add">Type it here</string>
     <string name="tv_consent_playlist_skip">Skip for later</string>
@@ -439,4 +440,5 @@ Make one on the page below — it is quicker on a phone than on a remote — the
         <item quantity="one">%1$d season</item>
         <item quantity="other">%1$d seasons</item>
     </plurals>
+    <string-array name="playlist_modes"><item>Live</item><item>Movies</item><item>Series</item><item>Mixed</item></string-array>
 </resources>

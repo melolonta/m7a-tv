@@ -72,6 +72,35 @@ import org.junit.jupiter.api.Test
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class BrowseViewModelTest {
+    @Test
+    fun `changing live source clears the previous category even when both lists contain it`() = runTest {
+        val first = SOURCE.copy(lastRefreshedEpochMillis = 1L)
+        val second = first.copy(id = first.id + 1)
+        val sources = MutableStateFlow(listOf(first, second))
+        every { sourceRepository.observeCatalogue(any()) } returns sources
+        every { sourceRepository.observeSources() } returns sources // other feeds
+        every { categoryRepository.observeCategories(any(), any()) } returns flowOf(listOf(DRAMA, COMEDY))
+        val vm = viewModelFor(BrowseFeed(MediaKind.LIVE, BrowseScope.CATALOGUE))
+        vm.uiState.test {
+            awaitItem()
+            testDispatcher.scheduler.advanceUntilIdle()
+            vm.selectCategory(DRAMA.title)
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(DRAMA.title, vm.uiState.value.selectedCategory)
+            sources.value = listOf(second, first)
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(null, vm.uiState.value.selectedCategory)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `Spanish categories preserve unknown labels and translate compound groups`() {
+        assertEquals("General · Noticias", spanishCategory("General;News"))
+        assertEquals("Deportes · Canal local", spanishCategory("Sports;Canal local"))
+        assertEquals("Sin categoría", spanishCategory("Undefined"))
+    }
+
 
     private val testDispatcher = StandardTestDispatcher()
 
@@ -114,7 +143,8 @@ class BrowseViewModelTest {
         // Every flow the feed combines is stubbed, not relaxed. A relaxed mock returns a
         // Flow that never emits, which stalls the `combine` — and a stalled combine makes
         // the "does not ask" assertions pass for the wrong reason, by never running at all.
-        every { sourceRepository.observeSources() } returns flowOf(listOf(SOURCE))
+        every { sourceRepository.observeCatalogue(any()) } returns flowOf(listOf(SOURCE))
+        every { sourceRepository.observeSources() } returns flowOf(listOf(SOURCE)) // other feeds
         every { guideRepository.observeNowPlaying(any()) } returns flowOf(emptyMap())
         every { categoryRepository.observeCategories(any(), any()) } returns flowOf(emptyList())
         every { channelRepository.observeBrowse(any(), any(), any(), any(), any()) } returns
@@ -445,7 +475,8 @@ class BrowseViewModelTest {
         val sources = MutableStateFlow(listOf(SOURCE))
         val other = SOURCE.copy(id = SOURCE.id + 1)
         val otherFilm = POPULAR_CHANNEL.copy(id = 92L, sourceId = other.id, name = "Another Film")
-        every { sourceRepository.observeSources() } returns sources
+        every { sourceRepository.observeCatalogue(any()) } returns sources
+        every { sourceRepository.observeSources() } returns sources // other feeds
         every { channelRepository.observeFavoriteKeys(any()) } returns flowOf(emptySet())
         every { channelRepository.observeRecentlyAdded(SOURCE.id, any(), any()) } returns
             flowOf(RecentlyAddedFeed(items = listOf(POPULAR_CHANNEL)))

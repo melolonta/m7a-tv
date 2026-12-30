@@ -100,6 +100,7 @@ fun TvLiveScreen(
         parameters = { browseParams(MediaKind.LIVE) },
     ),
 ) {
+    val sources by viewModel.liveSources.collectAsStateWithLifecycle()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     /*
@@ -161,7 +162,7 @@ fun TvLiveScreen(
         viewModel.onRowVisible(channel)
     }
 
-    if (state.isLoading) {
+    if (state.isLoading && sources.size < 2) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = Color.White)
         }
@@ -179,9 +180,11 @@ fun TvLiveScreen(
                 // Only when there is a choice to make. A source with one category, or an M3U with
                 // none at all, gets the full width for its channels rather than a rail holding a
                 // single row (#002).
-                if (state.categories.size > 1) {
+                if (state.categories.size > 1 || sources.size > 1) {
                     TvCategoryRail(
-                        categories = state.categories,
+                        sources = sources,
+                        onSource = viewModel::selectSource,
+                        categories = dev.quiblo.feature.browse.localizedCategories(state.categories),
                         selectedCategory = state.selectedCategory,
                         onSelect = viewModel::selectCategory,
                     )
@@ -194,7 +197,7 @@ fun TvLiveScreen(
                 //
                 // Saved, though, because the shell is taken away while a channel plays. It was only
                 // remembered, so watching channel 400 and coming back began again at 1 (`BUG-097`).
-                val listState = rememberSaveable(state.selectedCategory, saver = LazyListState.Saver) {
+                val listState = rememberSaveable(sources.firstOrNull { it.selected }?.id, state.selectedCategory, saver = LazyListState.Saver) {
                     LazyListState()
                 }
 
@@ -204,6 +207,7 @@ fun TvLiveScreen(
                     // distinction since it was written; this screen told everyone to import a
                     // playlist they had never added, which reads as a failure rather than as a step
                     // they have not taken yet.
+                    state.isLoading -> CircularProgressIndicator(color = Color.White)
                     !state.hasSource -> Message(stringResource(R.string.tv_no_source))
 
                     // `itemCount` and not a loaded snapshot: a list still fetching its first page

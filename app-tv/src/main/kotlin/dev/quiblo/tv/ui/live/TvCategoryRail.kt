@@ -64,6 +64,8 @@ import dev.quiblo.tv.R
  */
 @Composable
 fun TvCategoryRail(
+    sources: List<dev.quiblo.feature.browse.LiveSource>,
+    onSource: (Long) -> Unit,
     categories: List<Category>,
     selectedCategory: String?,
     onSelect: (String?) -> Unit,
@@ -76,6 +78,16 @@ fun TvCategoryRail(
             .focusGroup(),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
+        if (sources.size > 1) {
+            items(sources, key = { it.id }) { source ->
+                RailRow(
+                    label = source.name,
+                    count = null,
+                    isSelected = source.selected,
+                    onClick = { onSource(source.id) },
+                )
+            }
+        }
         // "All channels" is a category in the rail but not in the data — it is the absence
         // of a filter. First, because it is where a viewer starts and where they come back
         // to, and having to scroll up past the alphabet to clear a filter is a trap.
@@ -105,7 +117,7 @@ fun TvCategoryRail(
 @Composable
 private fun RailRow(
     label: String,
-    count: Int,
+    count: Int?,
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -116,7 +128,7 @@ private fun RailRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = if (isSelected) Color.White.copy(alpha = 0.16f) else Color.Transparent,
+                color = if (count == null && isSelected) Color(0x5531D899) else if (isSelected) Color.White.copy(alpha = 0.16f) else Color.Transparent,
                 shape = RoundedCornerShape(8.dp),
             )
             .border(
@@ -134,7 +146,7 @@ private fun RailRow(
             color = Color.White.copy(alpha = if (isFocused || isSelected) 1f else IDLE_ALPHA),
             fontSize = 15.sp,
             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = true),
         )
@@ -143,7 +155,7 @@ private fun RailRow(
         // and a panel routinely returns some with a handful of channels and some with
         // thousands.
         Text(
-            text = count.toString(),
+            text = count?.toString() ?: if (isSelected) "●" else "○",
             color = Color.White.copy(alpha = if (isFocused) 0.8f else 0.45f),
             fontSize = 13.sp,
         )

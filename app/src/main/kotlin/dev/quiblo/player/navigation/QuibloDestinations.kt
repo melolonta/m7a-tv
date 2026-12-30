@@ -119,7 +119,9 @@ data class PlayerRoute(
  * open and said the stream had failed.
  */
 internal fun favouriteDestination(channel: Channel): Any = when (channel.kind) {
-    MediaKind.SERIES -> SeriesDetailRoute(channel.id, origin = WatchOrigin.FAVOURITE.name)
+    MediaKind.SERIES -> if (channel.providerStreamId == null && channel.streamUrl.isNotBlank()) {
+        PlayerRoute(channel.id, origin = WatchOrigin.FAVOURITE.name)
+    } else SeriesDetailRoute(channel.id, origin = WatchOrigin.FAVOURITE.name)
     MediaKind.LIVE, MediaKind.VOD -> PlayerRoute(channel.id, origin = WatchOrigin.FAVOURITE.name)
 }
 
