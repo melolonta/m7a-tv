@@ -1,0 +1,14 @@
+<resources>
+    <style name="LiteTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:colorAccent">#22B573</item>
+    </style>
+    <string name="app_name">Mexiquense TV</string>
+    <string name="connecting">Conectando con Mexiquense TV…</string>
+    <string name="recovering">Recuperando señal…</string>
+    <string name="offline">Sin conexión a internet</string>
+    <string name="unavailable">Señal no disponible</string>
+    <string name="retry">%1$s · Reintento en %2$d s\nPresiona OK o toca para reintentar</string>
+    <string name="live">●  EN VIVO     Mexiquense TV</string>
+    <string name="paused">En pausa · Presiona OK o toca para volver al directo</string>
+</resources>

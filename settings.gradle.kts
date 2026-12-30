@@ -51,6 +51,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")
 include(":app-tv")
+include(":app-lite")
 include(":app-remote")
 
 // Pure Kotlin / Android core. Never depends on :feature:* and never imports Compose.

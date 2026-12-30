@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/background" />
+    <item>
+        <inset android:insetLeft="20%" android:insetRight="20%" android:insetTop="10%" android:insetBottom="10%" android:drawable="@drawable/mexiquense" />
+    </item>
+</layer-list>

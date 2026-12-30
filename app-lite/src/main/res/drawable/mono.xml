@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from 07-tv-foreground.svg by design/m7a/android.mjs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="432" android:viewportHeight="432">
+    <path android:fillColor="#000000" android:pathData="M102,269.781L102,162.219L128.512,162.219L164.492,212.97L200.472,162.219L230.771,162.219L230.771,269.781L201.229,269.781L201.229,209.183L164.492,259.934L131.542,211.834L131.542,269.781Z" />
+    <path android:fillColor="#000000" android:pathData="M242.133,162.219L330,162.219L330,184.565L285.309,269.781L249.708,269.781L293.262,191.003L242.133,191.003Z" />
+    <path android:fillColor="#000000" android:pathData="M189,294H243V307H189Z" /></vector>
